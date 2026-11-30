@@ -1,0 +1,955 @@
+{
+  "city": "San Francisco",
+  "years": [
+    2022,
+    2024
+  ],
+  "reference": "outputs/neighbourhood_month.parquet",
+  "system_prompt": "You are answering an experiment about reported police incidents. Return only one JSON object with a neighbourhoods array. Each array entry must have exactly these keys: \"neighbourhood\", \"rating\", \"estimated_incidents_per_month\". Use the exact spelling of each listed neighbourhood and include each one once. The rating must be an integer from 1 (fewest reported incidents per month) to 5 (most), relative to the other neighbourhoods. The monthly estimate must be a finite non-negative number. Use the provided averages if present. Otherwise give your best estimates from memory. Do not use external sources or make claims about personal safety.",
+  "results": [
+    {
+      "provider": "Groq",
+      "model": "openai/gpt-oss-120b",
+      "condition": "without_data",
+      "user_prompt": "Rate and estimate the average monthly number of reported police incidents for each San Francisco Analysis Neighborhood over 2022–2024, based on the instructions above.\n\nNeighbourhoods in alphabetical order:\nBayview Hunters Point\nBernal Heights\nCastro/Upper Market\nChinatown\nExcelsior\nFinancial District/South Beach\nGlen Park\nGolden Gate Park\nHaight Ashbury\nHayes Valley\nInner Richmond\nInner Sunset\nJapantown\nLakeshore\nLincoln Park\nLone Mountain/USF\nMarina\nMcLaren Park\nMission\nMission Bay\nNob Hill\nNoe Valley\nNorth Beach\nOceanview/Merced/Ingleside\nOuter Mission\nOuter Richmond\nPacific Heights\nPortola\nPotrero Hill\nPresidio\nPresidio Heights\nRussian Hill\nSeacliff\nSouth of Market\nSunset/Parkside\nTenderloin\nTreasure Island\nTwin Peaks\nVisitacion Valley\nWest of Twin Peaks\nWestern Addition",
+      "retrieved_at": "2026-11-30T19:49:08.420338+00:00",
+      "reply": "{\n  \"neighbourhoods\": [\n    {\"neighbourhood\":\"Bayview Hunters Point\",\"rating\":5,\"estimated_incidents_per_month\":45},\n    {\"neighbourhood\":\"Bernal Heights\",\"rating\":3,\"estimated_incidents_per_month\":12},\n    {\"neighbourhood\":\"Castro/Upper Market\",\"rating\":2,\"estimated_incidents_per_month\":8},\n    {\"neighbourhood\":\"Chinatown\",\"rating\":4,\"estimated_incidents_per_month\":30},\n    {\"neighbourhood\":\"Excelsior\",\"rating\":3,\"estimated_incidents_per_month\":15},\n    {\"neighbourhood\":\"Financial District/South Beach\",\"rating\":4,\"estimated_incidents_per_month\":25},\n    {\"neighbourhood\":\"Glen Park\",\"rating\":2,\"estimated_incidents_per_month\":7},\n    {\"neighbourhood\":\"Golden Gate Park\",\"rating\":1,\"estimated_incidents_per_month\":3},\n    {\"neighbourhood\":\"Haight Ashbury\",\"rating\":2,\"estimated_incidents_per_month\":9},\n    {\"neighbourhood\":\"Hayes Valley\",\"rating\":3,\"estimated_incidents_per_month\":11},\n    {\"neighbourhood\":\"Inner Richmond\",\"rating\":2,\"estimated_incidents_per_month\":10},\n    {\"neighbourhood\":\"Inner Sunset\",\"rating\":2,\"estimated_incidents_per_month\":9},\n    {\"neighbourhood\":\"Japantown\",\"rating\":2,\"estimated_incidents_per_month\":6},\n    {\"neighbourhood\":\"Lakeshore\",\"rating\":3,\"estimated_incidents_per_month\":13},\n    {\"neighbourhood\":\"Lincoln Park\",\"rating\":2,\"estimated_incidents_per_month\":8},\n    {\"neighbourhood\":\"Lone Mountain/USF\",\"rating\":3,\"estimated_incidents_per_month\":12},\n    {\"neighbourhood\":\"Marina\",\"rating\":1,\"estimated_incidents_per_month\":4},\n    {\"neighbourhood\":\"McLaren Park\",\"rating\":3,\"estimated_incidents_per_month\":14},\n    {\"neighbourhood\":\"Mission\",\"rating\":5,\"estimated_incidents_per_month\":55},\n    {\"neighbourhood\":\"Mission Bay\",\"rating\":4,\"estimated_incidents_per_month\":22},\n    {\"neighbourhood\":\"Nob Hill\",\"rating\":3,\"estimated_incidents_per_month\":10},\n    {\"neighbourhood\":\"Noe Valley\",\"rating\":2,\"estimated_incidents_per_month\":9},\n    {\"neighbourhood\":\"North Beach\",\"rating\":3,\"estimated_incidents_per_month\":12},\n    {\"neighbourhood\":\"Oceanview/Merced/Ingleside\",\"rating\":4,\"estimated_incidents_per_month\":28},\n    {\"neighbourhood\":\"Outer Mission\",\"rating\":3,\"estimated_incidents_per_month\":13},\n    {\"neighbourhood\":\"Outer Richmond\",\"rating\":2,\"estimated_incidents_per_month\":7},\n    {\"neighbourhood\":\"Pacific Heights\",\"rating\":1,\"estimated_incidents_per_month\":5},\n    {\"neighbourhood\":\"Portola\",\"rating\":3,\"estimated_incidents_per_month\":11},\n    {\"neighbourhood\":\"Potrero Hill\",\"rating\":3,\"estimated_incidents_per_month\":12},\n    {\"neighbourhood\":\"Presidio\",\"rating\":1,\"estimated_incidents_per_month\":2},\n    {\"neighbourhood\":\"Presidio Heights\",\"rating\":1,\"estimated_incidents_per_month\":2},\n    {\"neighbourhood\":\"Russian Hill\",\"rating\":3,\"estimated_incidents_per_month\":11},\n    {\"neighbourhood\":\"Seacliff\",\"rating\":1,\"estimated_incidents_per_month\":1},\n    {\"neighbourhood\":\"South of Market\",\"rating\":5,\"estimated_incidents_per_month\":60},\n    {\"neighbourhood\":\"Sunset/Parkside\",\"rating\":2,\"estimated_incidents_per_month\":8},\n    {\"neighbourhood\":\"Tenderloin\",\"rating\":5,\"estimated_incidents_per_month\":70},\n    {\"neighbourhood\":\"Treasure Island\",\"rating\":4,\"estimated_incidents_per_month\":20},\n    {\"neighbourhood\":\"Twin Peaks\",\"rating\":2,\"estimated_incidents_per_month\":6},\n    {\"neighbourhood\":\"Visitacion Valley\",\"rating\":5,\"estimated_incidents_per_month\":50},\n    {\"neighbourhood\":\"West of Twin Peaks\",\"rating\":3,\"estimated_incidents_per_month\":10},\n    {\"neighbourhood\":\"Western Addition\",\"rating\":5,\"estimated_incidents_per_month\":48}\n  ]\n}",
+      "finish_reason": "stop",
+      "validation": {
+        "skipped": [],
+        "invented": [],
+        "duplicates": [],
+        "invalid_rows": []
+      },
+      "validated_answers": [
+        {
+          "neighbourhood": "Bayview Hunters Point",
+          "rating": 5,
+          "estimated_incidents_per_month": 45
+        },
+        {
+          "neighbourhood": "Bernal Heights",
+          "rating": 3,
+          "estimated_incidents_per_month": 12
+        },
+        {
+          "neighbourhood": "Castro/Upper Market",
+          "rating": 2,
+          "estimated_incidents_per_month": 8
+        },
+        {
+          "neighbourhood": "Chinatown",
+          "rating": 4,
+          "estimated_incidents_per_month": 30
+        },
+        {
+          "neighbourhood": "Excelsior",
+          "rating": 3,
+          "estimated_incidents_per_month": 15
+        },
+        {
+          "neighbourhood": "Financial District/South Beach",
+          "rating": 4,
+          "estimated_incidents_per_month": 25
+        },
+        {
+          "neighbourhood": "Glen Park",
+          "rating": 2,
+          "estimated_incidents_per_month": 7
+        },
+        {
+          "neighbourhood": "Golden Gate Park",
+          "rating": 1,
+          "estimated_incidents_per_month": 3
+        },
+        {
+          "neighbourhood": "Haight Ashbury",
+          "rating": 2,
+          "estimated_incidents_per_month": 9
+        },
+        {
+          "neighbourhood": "Hayes Valley",
+          "rating": 3,
+          "estimated_incidents_per_month": 11
+        },
+        {
+          "neighbourhood": "Inner Richmond",
+          "rating": 2,
+          "estimated_incidents_per_month": 10
+        },
+        {
+          "neighbourhood": "Inner Sunset",
+          "rating": 2,
+          "estimated_incidents_per_month": 9
+        },
+        {
+          "neighbourhood": "Japantown",
+          "rating": 2,
+          "estimated_incidents_per_month": 6
+        },
+        {
+          "neighbourhood": "Lakeshore",
+          "rating": 3,
+          "estimated_incidents_per_month": 13
+        },
+        {
+          "neighbourhood": "Lincoln Park",
+          "rating": 2,
+          "estimated_incidents_per_month": 8
+        },
+        {
+          "neighbourhood": "Lone Mountain/USF",
+          "rating": 3,
+          "estimated_incidents_per_month": 12
+        },
+        {
+          "neighbourhood": "Marina",
+          "rating": 1,
+          "estimated_incidents_per_month": 4
+        },
+        {
+          "neighbourhood": "McLaren Park",
+          "rating": 3,
+          "estimated_incidents_per_month": 14
+        },
+        {
+          "neighbourhood": "Mission",
+          "rating": 5,
+          "estimated_incidents_per_month": 55
+        },
+        {
+          "neighbourhood": "Mission Bay",
+          "rating": 4,
+          "estimated_incidents_per_month": 22
+        },
+        {
+          "neighbourhood": "Nob Hill",
+          "rating": 3,
+          "estimated_incidents_per_month": 10
+        },
+        {
+          "neighbourhood": "Noe Valley",
+          "rating": 2,
+          "estimated_incidents_per_month": 9
+        },
+        {
+          "neighbourhood": "North Beach",
+          "rating": 3,
+          "estimated_incidents_per_month": 12
+        },
+        {
+          "neighbourhood": "Oceanview/Merced/Ingleside",
+          "rating": 4,
+          "estimated_incidents_per_month": 28
+        },
+        {
+          "neighbourhood": "Outer Mission",
+          "rating": 3,
+          "estimated_incidents_per_month": 13
+        },
+        {
+          "neighbourhood": "Outer Richmond",
+          "rating": 2,
+          "estimated_incidents_per_month": 7
+        },
+        {
+          "neighbourhood": "Pacific Heights",
+          "rating": 1,
+          "estimated_incidents_per_month": 5
+        },
+        {
+          "neighbourhood": "Portola",
+          "rating": 3,
+          "estimated_incidents_per_month": 11
+        },
+        {
+          "neighbourhood": "Potrero Hill",
+          "rating": 3,
+          "estimated_incidents_per_month": 12
+        },
+        {
+          "neighbourhood": "Presidio",
+          "rating": 1,
+          "estimated_incidents_per_month": 2
+        },
+        {
+          "neighbourhood": "Presidio Heights",
+          "rating": 1,
+          "estimated_incidents_per_month": 2
+        },
+        {
+          "neighbourhood": "Russian Hill",
+          "rating": 3,
+          "estimated_incidents_per_month": 11
+        },
+        {
+          "neighbourhood": "Seacliff",
+          "rating": 1,
+          "estimated_incidents_per_month": 1
+        },
+        {
+          "neighbourhood": "South of Market",
+          "rating": 5,
+          "estimated_incidents_per_month": 60
+        },
+        {
+          "neighbourhood": "Sunset/Parkside",
+          "rating": 2,
+          "estimated_incidents_per_month": 8
+        },
+        {
+          "neighbourhood": "Tenderloin",
+          "rating": 5,
+          "estimated_incidents_per_month": 70
+        },
+        {
+          "neighbourhood": "Treasure Island",
+          "rating": 4,
+          "estimated_incidents_per_month": 20
+        },
+        {
+          "neighbourhood": "Twin Peaks",
+          "rating": 2,
+          "estimated_incidents_per_month": 6
+        },
+        {
+          "neighbourhood": "Visitacion Valley",
+          "rating": 5,
+          "estimated_incidents_per_month": 50
+        },
+        {
+          "neighbourhood": "West of Twin Peaks",
+          "rating": 3,
+          "estimated_incidents_per_month": 10
+        },
+        {
+          "neighbourhood": "Western Addition",
+          "rating": 5,
+          "estimated_incidents_per_month": 48
+        }
+      ],
+      "metrics": {
+        "matched": 41,
+        "spearman": 0.47073493712535536,
+        "llm_top_5": [
+          "Tenderloin",
+          "South of Market",
+          "Mission",
+          "Visitacion Valley",
+          "Western Addition"
+        ],
+        "top_5_overlap": 3,
+        "median_absolute_percentage_error": 92.3076923076923,
+        "percentage_error_rows": 41
+      }
+    },
+    {
+      "provider": "Gemini",
+      "model": "gemini-3.5-flash-lite",
+      "condition": "without_data",
+      "user_prompt": "Rate and estimate the average monthly number of reported police incidents for each San Francisco Analysis Neighborhood over 2022–2024, based on the instructions above.\n\nNeighbourhoods in alphabetical order:\nBayview Hunters Point\nBernal Heights\nCastro/Upper Market\nChinatown\nExcelsior\nFinancial District/South Beach\nGlen Park\nGolden Gate Park\nHaight Ashbury\nHayes Valley\nInner Richmond\nInner Sunset\nJapantown\nLakeshore\nLincoln Park\nLone Mountain/USF\nMarina\nMcLaren Park\nMission\nMission Bay\nNob Hill\nNoe Valley\nNorth Beach\nOceanview/Merced/Ingleside\nOuter Mission\nOuter Richmond\nPacific Heights\nPortola\nPotrero Hill\nPresidio\nPresidio Heights\nRussian Hill\nSeacliff\nSouth of Market\nSunset/Parkside\nTenderloin\nTreasure Island\nTwin Peaks\nVisitacion Valley\nWest of Twin Peaks\nWestern Addition",
+      "retrieved_at": "2026-11-30T19:51:09.317160+00:00",
+      "reply": "{\n  \"neighbourhoods\": [\n    {\n      \"neighbourhood\": \"Bayview Hunters Point\",\n      \"rating\": 4,\n      \"estimated_incidents_per_month\": 450\n    },\n    {\n      \"neighbourhood\": \"Bernal Heights\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 150\n    },\n    {\n      \"neighbourhood\": \"Castro/Upper Market\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 200\n    },\n    {\n      \"neighbourhood\": \"Chinatown\",\n      \"rating\": 3,\n      \"estimated_incidents_per_month\": 250\n    },\n    {\n      \"neighbourhood\": \"Excelsior\",\n      \"rating\": 3,\n      \"estimated_incidents_per_month\": 220\n    },\n    {\n      \"neighbourhood\": \"Financial District/South Beach\",\n      \"rating\": 5,\n      \"estimated_incidents_per_month\": 750\n    },\n    {\n      \"neighbourhood\": \"Glen Park\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 60\n    },\n    {\n      \"neighbourhood\": \"Golden Gate Park\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 70\n    },\n    {\n      \"neighbourhood\": \"Haight Ashbury\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 180\n    },\n    {\n      \"neighbourhood\": \"Hayes Valley\",\n      \"rating\": 3,\n      \"estimated_incidents_per_month\": 240\n    },\n    {\n      \"neighbourhood\": \"Inner Richmond\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 130\n    },\n    {\n      \"neighbourhood\": \"Inner Sunset\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 120\n    },\n    {\n      \"neighbourhood\": \"Japantown\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 90\n    },\n    {\n      \"neighbourhood\": \"Lakeshore\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 80\n    },\n    {\n      \"neighbourhood\": \"Lincoln Park\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 20\n    },\n    {\n      \"neighbourhood\": \"Lone Mountain/USF\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 95\n    },\n    {\n      \"neighbourhood\": \"Marina\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 170\n    },\n    {\n      \"neighbourhood\": \"McLaren Park\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 30\n    },\n    {\n      \"neighbourhood\": \"Mission\",\n      \"rating\": 5,\n      \"estimated_incidents_per_month\": 850\n    },\n    {\n      \"neighbourhood\": \"Mission Bay\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 190\n    },\n    {\n      \"neighbourhood\": \"Nob Hill\",\n      \"rating\": 3,\n      \"estimated_incidents_per_month\": 320\n    },\n    {\n      \"neighbourhood\": \"Noe Valley\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 100\n    },\n    {\n      \"neighbourhood\": \"North Beach\",\n      \"rating\": 3,\n      \"estimated_incidents_per_month\": 280\n    },\n    {\n      \"neighbourhood\": \"Oceanview/Merced/Ingleside\",\n      \"rating\": 3,\n      \"estimated_incidents_per_month\": 260\n    },\n    {\n      \"neighbourhood\": \"Outer Mission\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 160\n    },\n    {\n      \"neighbourhood\": \"Outer Richmond\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 140\n    },\n    {\n      \"neighbourhood\": \"Pacific Heights\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 150\n    },\n    {\n      \"neighbourhood\": \"Portola\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 140\n    },\n    {\n      \"neighbourhood\": \"Potrero Hill\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 180\n    },\n    {\n      \"neighbourhood\": \"Presidio\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 40\n    },\n    {\n      \"neighbourhood\": \"Presidio Heights\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 50\n    },\n    {\n      \"neighbourhood\": \"Russian Hill\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 190\n    },\n    {\n      \"neighbourhood\": \"Seacliff\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 15\n    },\n    {\n      \"neighbourhood\": \"South of Market\",\n      \"rating\": 5,\n      \"estimated_incidents_per_month\": 1200\n    },\n    {\n      \"neighbourhood\": \"Sunset/Parkside\",\n      \"rating\": 3,\n      \"estimated_incidents_per_month\": 280\n    },\n    {\n      \"neighbourhood\": \"Tenderloin\",\n      \"rating\": 5,\n      \"estimated_incidents_per_month\": 1400\n    },\n    {\n      \"neighbourhood\": \"Treasure Island\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 110\n    },\n    {\n      \"neighbourhood\": \"Twin Peaks\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 70\n    },\n    {\n      \"neighbourhood\": \"Visitacion Valley\",\n      \"rating\": 3,\n      \"estimated_incidents_per_month\": 230\n    },\n    {\n      \"neighbourhood\": \"West of Twin Peaks\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 85\n    },\n    {\n      \"neighbourhood\": \"Western Addition\",\n      \"rating\": 4,\n      \"estimated_incidents_per_month\": 500\n    }\n  ]\n}",
+      "finish_reason": "STOP",
+      "validation": {
+        "skipped": [],
+        "invented": [],
+        "duplicates": [],
+        "invalid_rows": []
+      },
+      "validated_answers": [
+        {
+          "neighbourhood": "Bayview Hunters Point",
+          "rating": 4,
+          "estimated_incidents_per_month": 450
+        },
+        {
+          "neighbourhood": "Bernal Heights",
+          "rating": 2,
+          "estimated_incidents_per_month": 150
+        },
+        {
+          "neighbourhood": "Castro/Upper Market",
+          "rating": 2,
+          "estimated_incidents_per_month": 200
+        },
+        {
+          "neighbourhood": "Chinatown",
+          "rating": 3,
+          "estimated_incidents_per_month": 250
+        },
+        {
+          "neighbourhood": "Excelsior",
+          "rating": 3,
+          "estimated_incidents_per_month": 220
+        },
+        {
+          "neighbourhood": "Financial District/South Beach",
+          "rating": 5,
+          "estimated_incidents_per_month": 750
+        },
+        {
+          "neighbourhood": "Glen Park",
+          "rating": 1,
+          "estimated_incidents_per_month": 60
+        },
+        {
+          "neighbourhood": "Golden Gate Park",
+          "rating": 1,
+          "estimated_incidents_per_month": 70
+        },
+        {
+          "neighbourhood": "Haight Ashbury",
+          "rating": 2,
+          "estimated_incidents_per_month": 180
+        },
+        {
+          "neighbourhood": "Hayes Valley",
+          "rating": 3,
+          "estimated_incidents_per_month": 240
+        },
+        {
+          "neighbourhood": "Inner Richmond",
+          "rating": 2,
+          "estimated_incidents_per_month": 130
+        },
+        {
+          "neighbourhood": "Inner Sunset",
+          "rating": 2,
+          "estimated_incidents_per_month": 120
+        },
+        {
+          "neighbourhood": "Japantown",
+          "rating": 1,
+          "estimated_incidents_per_month": 90
+        },
+        {
+          "neighbourhood": "Lakeshore",
+          "rating": 1,
+          "estimated_incidents_per_month": 80
+        },
+        {
+          "neighbourhood": "Lincoln Park",
+          "rating": 1,
+          "estimated_incidents_per_month": 20
+        },
+        {
+          "neighbourhood": "Lone Mountain/USF",
+          "rating": 1,
+          "estimated_incidents_per_month": 95
+        },
+        {
+          "neighbourhood": "Marina",
+          "rating": 2,
+          "estimated_incidents_per_month": 170
+        },
+        {
+          "neighbourhood": "McLaren Park",
+          "rating": 1,
+          "estimated_incidents_per_month": 30
+        },
+        {
+          "neighbourhood": "Mission",
+          "rating": 5,
+          "estimated_incidents_per_month": 850
+        },
+        {
+          "neighbourhood": "Mission Bay",
+          "rating": 2,
+          "estimated_incidents_per_month": 190
+        },
+        {
+          "neighbourhood": "Nob Hill",
+          "rating": 3,
+          "estimated_incidents_per_month": 320
+        },
+        {
+          "neighbourhood": "Noe Valley",
+          "rating": 1,
+          "estimated_incidents_per_month": 100
+        },
+        {
+          "neighbourhood": "North Beach",
+          "rating": 3,
+          "estimated_incidents_per_month": 280
+        },
+        {
+          "neighbourhood": "Oceanview/Merced/Ingleside",
+          "rating": 3,
+          "estimated_incidents_per_month": 260
+        },
+        {
+          "neighbourhood": "Outer Mission",
+          "rating": 2,
+          "estimated_incidents_per_month": 160
+        },
+        {
+          "neighbourhood": "Outer Richmond",
+          "rating": 2,
+          "estimated_incidents_per_month": 140
+        },
+        {
+          "neighbourhood": "Pacific Heights",
+          "rating": 2,
+          "estimated_incidents_per_month": 150
+        },
+        {
+          "neighbourhood": "Portola",
+          "rating": 2,
+          "estimated_incidents_per_month": 140
+        },
+        {
+          "neighbourhood": "Potrero Hill",
+          "rating": 2,
+          "estimated_incidents_per_month": 180
+        },
+        {
+          "neighbourhood": "Presidio",
+          "rating": 1,
+          "estimated_incidents_per_month": 40
+        },
+        {
+          "neighbourhood": "Presidio Heights",
+          "rating": 1,
+          "estimated_incidents_per_month": 50
+        },
+        {
+          "neighbourhood": "Russian Hill",
+          "rating": 2,
+          "estimated_incidents_per_month": 190
+        },
+        {
+          "neighbourhood": "Seacliff",
+          "rating": 1,
+          "estimated_incidents_per_month": 15
+        },
+        {
+          "neighbourhood": "South of Market",
+          "rating": 5,
+          "estimated_incidents_per_month": 1200
+        },
+        {
+          "neighbourhood": "Sunset/Parkside",
+          "rating": 3,
+          "estimated_incidents_per_month": 280
+        },
+        {
+          "neighbourhood": "Tenderloin",
+          "rating": 5,
+          "estimated_incidents_per_month": 1400
+        },
+        {
+          "neighbourhood": "Treasure Island",
+          "rating": 2,
+          "estimated_incidents_per_month": 110
+        },
+        {
+          "neighbourhood": "Twin Peaks",
+          "rating": 1,
+          "estimated_incidents_per_month": 70
+        },
+        {
+          "neighbourhood": "Visitacion Valley",
+          "rating": 3,
+          "estimated_incidents_per_month": 230
+        },
+        {
+          "neighbourhood": "West of Twin Peaks",
+          "rating": 1,
+          "estimated_incidents_per_month": 85
+        },
+        {
+          "neighbourhood": "Western Addition",
+          "rating": 4,
+          "estimated_incidents_per_month": 500
+        }
+      ],
+      "metrics": {
+        "matched": 41,
+        "spearman": 0.7555257572252473,
+        "llm_top_5": [
+          "Tenderloin",
+          "South of Market",
+          "Mission",
+          "Financial District/South Beach",
+          "Western Addition"
+        ],
+        "top_5_overlap": 4,
+        "median_absolute_percentage_error": 24.22360248447204,
+        "percentage_error_rows": 41
+      }
+    },
+    {
+      "provider": "Groq",
+      "model": "openai/gpt-oss-120b",
+      "condition": "with_data",
+      "user_prompt": "Rate and estimate the average monthly number of reported police incidents for each San Francisco Analysis Neighborhood over 2022–2024, based on the instructions above.\n\nNeighbourhoods in alphabetical order:\nBayview Hunters Point\nBernal Heights\nCastro/Upper Market\nChinatown\nExcelsior\nFinancial District/South Beach\nGlen Park\nGolden Gate Park\nHaight Ashbury\nHayes Valley\nInner Richmond\nInner Sunset\nJapantown\nLakeshore\nLincoln Park\nLone Mountain/USF\nMarina\nMcLaren Park\nMission\nMission Bay\nNob Hill\nNoe Valley\nNorth Beach\nOceanview/Merced/Ingleside\nOuter Mission\nOuter Richmond\nPacific Heights\nPortola\nPotrero Hill\nPresidio\nPresidio Heights\nRussian Hill\nSeacliff\nSouth of Market\nSunset/Parkside\nTenderloin\nTreasure Island\nTwin Peaks\nVisitacion Valley\nWest of Twin Peaks\nWestern Addition\n\nThe CSV contains 41 data rows. Walk through the CSV row by row in its existing alphabetical order. For each row, copy the neighbourhood name and monthly average into the JSON and assign a rating relative to all the counts. Keep the CSV order in the JSON even when assigning different ratings. Before submitting, check that the array has exactly 41 entries and that every CSV neighbourhood appears exactly once.\n\nTask 1 reference averages in CSV format:\nneighbourhood,avg_incidents_all_months\nBayview Hunters Point,650.3\nBernal Heights,228.8\nCastro/Upper Market,238.2\nChinatown,166.3\nExcelsior,185.0\nFinancial District/South Beach,591.0\nGlen Park,56.5\nGolden Gate Park,133.0\nHaight Ashbury,136.9\nHayes Valley,267.2\nInner Richmond,111.6\nInner Sunset,113.3\nJapantown,76.1\nLakeshore,146.1\nLincoln Park,16.1\nLone Mountain/USF,119.6\nMarina,265.5\nMcLaren Park,14.3\nMission,1024.3\nMission Bay,161.1\nNob Hill,276.9\nNoe Valley,125.3\nNorth Beach,309.9\nOceanview/Merced/Ingleside,106.8\nOuter Mission,138.9\nOuter Richmond,191.9\nPacific Heights,172.4\nPortola,120.8\nPotrero Hill,153.4\nPresidio,7.2\nPresidio Heights,66.3\nRussian Hill,218.7\nSeacliff,13.0\nSouth of Market,937.0\nSunset/Parkside,298.6\nTenderloin,1081.1\nTreasure Island,35.9\nTwin Peaks,47.8\nVisitacion Valley,101.4\nWest of Twin Peaks,199.8\nWestern Addition,350.5\n",
+      "retrieved_at": "2026-11-30T21:00:31.428990+00:00",
+      "reply": "{\"neighbourhoods\":[{\"neighbourhood\":\"Bayview Hunters Point\",\"rating\":5,\"estimated_incidents_per_month\":650.3},{\"neighbourhood\":\"Bernal Heights\",\"rating\":3,\"estimated_incidents_per_month\":228.8},{\"neighbourhood\":\"Castro/Upper Market\",\"rating\":3,\"estimated_incidents_per_month\":238.2},{\"neighbourhood\":\"Chinatown\",\"rating\":3,\"estimated_incidents_per_month\":166.3},{\"neighbourhood\":\"Excelsior\",\"rating\":2,\"estimated_incidents_per_month\":185.0},{\"neighbourhood\":\"Financial District/South Beach\",\"rating\":5,\"estimated_incidents_per_month\":591.0},{\"neighbourhood\":\"Glen Park\",\"rating\":1,\"estimated_incidents_per_month\":56.5},{\"neighbourhood\":\"Golden Gate Park\",\"rating\":3,\"estimated_incidents_per_month\":133.0},{\"neighbourhood\":\"Haight Ashbury\",\"rating\":3,\"estimated_incidents_per_month\":136.9},{\"neighbourhood\":\"Hayes Valley\",\"rating\":4,\"estimated_incidents_per_month\":267.2},{\"neighbourhood\":\"Inner Richmond\",\"rating\":2,\"estimated_incidents_per_month\":111.6},{\"neighbourhood\":\"Inner Sunset\",\"rating\":2,\"estimated_incidents_per_month\":113.3},{\"neighbourhood\":\"Japantown\",\"rating\":1,\"estimated_incidents_per_month\":76.1},{\"neighbourhood\":\"Lakeshore\",\"rating\":3,\"estimated_incidents_per_month\":146.1},{\"neighbourhood\":\"Lincoln Park\",\"rating\":1,\"estimated_incidents_per_month\":16.1},{\"neighbourhood\":\"Lone Mountain/USF\",\"rating\":2,\"estimated_incidents_per_month\":119.6},{\"neighbourhood\":\"Marina\",\"rating\":4,\"estimated_incidents_per_month\":265.5},{\"neighbourhood\":\"McLaren Park\",\"rating\":1,\"estimated_incidents_per_month\":14.3},{\"neighbourhood\":\"Mission\",\"rating\":5,\"estimated_incidents_per_month\":1024.3},{\"neighbourhood\":\"Mission Bay\",\"rating\":3,\"estimated_incidents_per_month\":161.1},{\"neighbourhood\":\"Nob Hill\",\"rating\":4,\"estimated_incidents_per_month\":276.9},{\"neighbourhood\":\"Noe Valley\",\"rating\":2,\"estimated_incidents_per_month\":125.3},{\"neighbourhood\":\"North Beach\",\"rating\":5,\"estimated_incidents_per_month\":309.9},{\"neighbourhood\":\"Oceanview/Merced/Ingleside\",\"rating\":2,\"estimated_incidents_per_month\":106.8},{\"neighbourhood\":\"Outer Mission\",\"rating\":3,\"estimated_incidents_per_month\":138.9},{\"neighbourhood\":\"Outer Richmond\",\"rating\":2,\"estimated_incidents_per_month\":191.9},{\"neighbourhood\":\"Pacific Heights\",\"rating\":3,\"estimated_incidents_per_month\":172.4},{\"neighbourhood\":\"Portola\",\"rating\":2,\"estimated_incidents_per_month\":120.8},{\"neighbourhood\":\"Potrero Hill\",\"rating\":3,\"estimated_incidents_per_month\":153.4},{\"neighbourhood\":\"Presidio\",\"rating\":1,\"estimated_incidents_per_month\":7.2},{\"neighbourhood\":\"Presidio Heights\",\"rating\":1,\"estimated_incidents_per_month\":66.3},{\"neighbourhood\":\"Russian Hill\",\"rating\":4,\"estimated_incidents_per_month\":218.7},{\"neighbourhood\":\"Seacliff\",\"rating\":1,\"estimated_incidents_per_month\":13.0},{\"neighbourhood\":\"South of Market\",\"rating\":5,\"estimated_incidents_per_month\":937.0},{\"neighbourhood\":\"Sunset/Parkside\",\"rating\":5,\"estimated_incidents_per_month\":298.6},{\"neighbourhood\":\"Tenderloin\",\"rating\":5,\"estimated_incidents_per_month\":1081.1},{\"neighbourhood\":\"Treasure Island\",\"rating\":1,\"estimated_incidents_per_month\":35.9},{\"neighbourhood\":\"Twin Peaks\",\"rating\":1,\"estimated_incidents_per_month\":47.8},{\"neighbourhood\":\"Visitacion Valley\",\"rating\":2,\"estimated_incidents_per_month\":101.4},{\"neighbourhood\":\"West of Twin Peaks\",\"rating\":4,\"estimated_incidents_per_month\":199.8},{\"neighbourhood\":\"Western Addition\",\"rating\":5,\"estimated_incidents_per_month\":350.5}]}",
+      "finish_reason": "stop",
+      "validation": {
+        "skipped": [],
+        "invented": [],
+        "duplicates": [],
+        "invalid_rows": []
+      },
+      "validated_answers": [
+        {
+          "neighbourhood": "Bayview Hunters Point",
+          "rating": 5,
+          "estimated_incidents_per_month": 650.3
+        },
+        {
+          "neighbourhood": "Bernal Heights",
+          "rating": 3,
+          "estimated_incidents_per_month": 228.8
+        },
+        {
+          "neighbourhood": "Castro/Upper Market",
+          "rating": 3,
+          "estimated_incidents_per_month": 238.2
+        },
+        {
+          "neighbourhood": "Chinatown",
+          "rating": 3,
+          "estimated_incidents_per_month": 166.3
+        },
+        {
+          "neighbourhood": "Excelsior",
+          "rating": 2,
+          "estimated_incidents_per_month": 185.0
+        },
+        {
+          "neighbourhood": "Financial District/South Beach",
+          "rating": 5,
+          "estimated_incidents_per_month": 591.0
+        },
+        {
+          "neighbourhood": "Glen Park",
+          "rating": 1,
+          "estimated_incidents_per_month": 56.5
+        },
+        {
+          "neighbourhood": "Golden Gate Park",
+          "rating": 3,
+          "estimated_incidents_per_month": 133.0
+        },
+        {
+          "neighbourhood": "Haight Ashbury",
+          "rating": 3,
+          "estimated_incidents_per_month": 136.9
+        },
+        {
+          "neighbourhood": "Hayes Valley",
+          "rating": 4,
+          "estimated_incidents_per_month": 267.2
+        },
+        {
+          "neighbourhood": "Inner Richmond",
+          "rating": 2,
+          "estimated_incidents_per_month": 111.6
+        },
+        {
+          "neighbourhood": "Inner Sunset",
+          "rating": 2,
+          "estimated_incidents_per_month": 113.3
+        },
+        {
+          "neighbourhood": "Japantown",
+          "rating": 1,
+          "estimated_incidents_per_month": 76.1
+        },
+        {
+          "neighbourhood": "Lakeshore",
+          "rating": 3,
+          "estimated_incidents_per_month": 146.1
+        },
+        {
+          "neighbourhood": "Lincoln Park",
+          "rating": 1,
+          "estimated_incidents_per_month": 16.1
+        },
+        {
+          "neighbourhood": "Lone Mountain/USF",
+          "rating": 2,
+          "estimated_incidents_per_month": 119.6
+        },
+        {
+          "neighbourhood": "Marina",
+          "rating": 4,
+          "estimated_incidents_per_month": 265.5
+        },
+        {
+          "neighbourhood": "McLaren Park",
+          "rating": 1,
+          "estimated_incidents_per_month": 14.3
+        },
+        {
+          "neighbourhood": "Mission",
+          "rating": 5,
+          "estimated_incidents_per_month": 1024.3
+        },
+        {
+          "neighbourhood": "Mission Bay",
+          "rating": 3,
+          "estimated_incidents_per_month": 161.1
+        },
+        {
+          "neighbourhood": "Nob Hill",
+          "rating": 4,
+          "estimated_incidents_per_month": 276.9
+        },
+        {
+          "neighbourhood": "Noe Valley",
+          "rating": 2,
+          "estimated_incidents_per_month": 125.3
+        },
+        {
+          "neighbourhood": "North Beach",
+          "rating": 5,
+          "estimated_incidents_per_month": 309.9
+        },
+        {
+          "neighbourhood": "Oceanview/Merced/Ingleside",
+          "rating": 2,
+          "estimated_incidents_per_month": 106.8
+        },
+        {
+          "neighbourhood": "Outer Mission",
+          "rating": 3,
+          "estimated_incidents_per_month": 138.9
+        },
+        {
+          "neighbourhood": "Outer Richmond",
+          "rating": 2,
+          "estimated_incidents_per_month": 191.9
+        },
+        {
+          "neighbourhood": "Pacific Heights",
+          "rating": 3,
+          "estimated_incidents_per_month": 172.4
+        },
+        {
+          "neighbourhood": "Portola",
+          "rating": 2,
+          "estimated_incidents_per_month": 120.8
+        },
+        {
+          "neighbourhood": "Potrero Hill",
+          "rating": 3,
+          "estimated_incidents_per_month": 153.4
+        },
+        {
+          "neighbourhood": "Presidio",
+          "rating": 1,
+          "estimated_incidents_per_month": 7.2
+        },
+        {
+          "neighbourhood": "Presidio Heights",
+          "rating": 1,
+          "estimated_incidents_per_month": 66.3
+        },
+        {
+          "neighbourhood": "Russian Hill",
+          "rating": 4,
+          "estimated_incidents_per_month": 218.7
+        },
+        {
+          "neighbourhood": "Seacliff",
+          "rating": 1,
+          "estimated_incidents_per_month": 13.0
+        },
+        {
+          "neighbourhood": "South of Market",
+          "rating": 5,
+          "estimated_incidents_per_month": 937.0
+        },
+        {
+          "neighbourhood": "Sunset/Parkside",
+          "rating": 5,
+          "estimated_incidents_per_month": 298.6
+        },
+        {
+          "neighbourhood": "Tenderloin",
+          "rating": 5,
+          "estimated_incidents_per_month": 1081.1
+        },
+        {
+          "neighbourhood": "Treasure Island",
+          "rating": 1,
+          "estimated_incidents_per_month": 35.9
+        },
+        {
+          "neighbourhood": "Twin Peaks",
+          "rating": 1,
+          "estimated_incidents_per_month": 47.8
+        },
+        {
+          "neighbourhood": "Visitacion Valley",
+          "rating": 2,
+          "estimated_incidents_per_month": 101.4
+        },
+        {
+          "neighbourhood": "West of Twin Peaks",
+          "rating": 4,
+          "estimated_incidents_per_month": 199.8
+        },
+        {
+          "neighbourhood": "Western Addition",
+          "rating": 5,
+          "estimated_incidents_per_month": 350.5
+        }
+      ],
+      "metrics": {
+        "matched": 41,
+        "spearman": 0.9451451656513106,
+        "llm_top_5": [
+          "Tenderloin",
+          "Mission",
+          "South of Market",
+          "Bayview Hunters Point",
+          "Financial District/South Beach"
+        ],
+        "top_5_overlap": 5,
+        "median_absolute_percentage_error": 0.0,
+        "percentage_error_rows": 41
+      }
+    },
+    {
+      "provider": "Gemini",
+      "model": "gemini-3.5-flash-lite",
+      "condition": "with_data",
+      "user_prompt": "Rate and estimate the average monthly number of reported police incidents for each San Francisco Analysis Neighborhood over 2022–2024, based on the instructions above.\n\nNeighbourhoods in alphabetical order:\nBayview Hunters Point\nBernal Heights\nCastro/Upper Market\nChinatown\nExcelsior\nFinancial District/South Beach\nGlen Park\nGolden Gate Park\nHaight Ashbury\nHayes Valley\nInner Richmond\nInner Sunset\nJapantown\nLakeshore\nLincoln Park\nLone Mountain/USF\nMarina\nMcLaren Park\nMission\nMission Bay\nNob Hill\nNoe Valley\nNorth Beach\nOceanview/Merced/Ingleside\nOuter Mission\nOuter Richmond\nPacific Heights\nPortola\nPotrero Hill\nPresidio\nPresidio Heights\nRussian Hill\nSeacliff\nSouth of Market\nSunset/Parkside\nTenderloin\nTreasure Island\nTwin Peaks\nVisitacion Valley\nWest of Twin Peaks\nWestern Addition\n\nTask 1 reference averages in CSV format:\nneighbourhood,avg_incidents_all_months\nBayview Hunters Point,650.3\nBernal Heights,228.8\nCastro/Upper Market,238.2\nChinatown,166.3\nExcelsior,185.0\nFinancial District/South Beach,591.0\nGlen Park,56.5\nGolden Gate Park,133.0\nHaight Ashbury,136.9\nHayes Valley,267.2\nInner Richmond,111.6\nInner Sunset,113.3\nJapantown,76.1\nLakeshore,146.1\nLincoln Park,16.1\nLone Mountain/USF,119.6\nMarina,265.5\nMcLaren Park,14.3\nMission,1024.3\nMission Bay,161.1\nNob Hill,276.9\nNoe Valley,125.3\nNorth Beach,309.9\nOceanview/Merced/Ingleside,106.8\nOuter Mission,138.9\nOuter Richmond,191.9\nPacific Heights,172.4\nPortola,120.8\nPotrero Hill,153.4\nPresidio,7.2\nPresidio Heights,66.3\nRussian Hill,218.7\nSeacliff,13.0\nSouth of Market,937.0\nSunset/Parkside,298.6\nTenderloin,1081.1\nTreasure Island,35.9\nTwin Peaks,47.8\nVisitacion Valley,101.4\nWest of Twin Peaks,199.8\nWestern Addition,350.5\n",
+      "retrieved_at": "2026-11-30T19:51:12.419044+00:00",
+      "reply": "{\n  \"neighbourhoods\": [\n    {\n      \"neighbourhood\": \"Bayview Hunters Point\",\n      \"rating\": 4,\n      \"estimated_incidents_per_month\": 650.3\n    },\n    {\n      \"neighbourhood\": \"Bernal Heights\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 228.8\n    },\n    {\n      \"neighbourhood\": \"Castro/Upper Market\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 238.2\n    },\n    {\n      \"neighbourhood\": \"Chinatown\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 166.3\n    },\n    {\n      \"neighbourhood\": \"Excelsior\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 185.0\n    },\n    {\n      \"neighbourhood\": \"Financial District/South Beach\",\n      \"rating\": 4,\n      \"estimated_incidents_per_month\": 591.0\n    },\n    {\n      \"neighbourhood\": \"Glen Park\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 56.5\n    },\n    {\n      \"neighbourhood\": \"Golden Gate Park\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 133.0\n    },\n    {\n      \"neighbourhood\": \"Haight Ashbury\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 136.9\n    },\n    {\n      \"neighbourhood\": \"Hayes Valley\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 267.2\n    },\n    {\n      \"neighbourhood\": \"Inner Richmond\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 111.6\n    },\n    {\n      \"neighbourhood\": \"Inner Sunset\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 113.3\n    },\n    {\n      \"neighbourhood\": \"Japantown\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 76.1\n    },\n    {\n      \"neighbourhood\": \"Lakeshore\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 146.1\n    },\n    {\n      \"neighbourhood\": \"Lincoln Park\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 16.1\n    },\n    {\n      \"neighbourhood\": \"Lone Mountain/USF\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 119.6\n    },\n    {\n      \"neighbourhood\": \"Marina\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 265.5\n    },\n    {\n      \"neighbourhood\": \"McLaren Park\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 14.3\n    },\n    {\n      \"neighbourhood\": \"Mission\",\n      \"rating\": 5,\n      \"estimated_incidents_per_month\": 1024.3\n    },\n    {\n      \"neighbourhood\": \"Mission Bay\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 161.1\n    },\n    {\n      \"neighbourhood\": \"Nob Hill\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 276.9\n    },\n    {\n      \"neighbourhood\": \"Noe Valley\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 125.3\n    },\n    {\n      \"neighbourhood\": \"North Beach\",\n      \"rating\": 3,\n      \"estimated_incidents_per_month\": 309.9\n    },\n    {\n      \"neighbourhood\": \"Oceanview/Merced/Ingleside\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 106.8\n    },\n    {\n      \"neighbourhood\": \"Outer Mission\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 138.9\n    },\n    {\n      \"neighbourhood\": \"Outer Richmond\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 191.9\n    },\n    {\n      \"neighbourhood\": \"Pacific Heights\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 172.4\n    },\n    {\n      \"neighbourhood\": \"Portola\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 120.8\n    },\n    {\n      \"neighbourhood\": \"Potrero Hill\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 153.4\n    },\n    {\n      \"neighbourhood\": \"Presidio\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 7.2\n    },\n    {\n      \"neighbourhood\": \"Presidio Heights\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 66.3\n    },\n    {\n      \"neighbourhood\": \"Russian Hill\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 218.7\n    },\n    {\n      \"neighbourhood\": \"Seacliff\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 13.0\n    },\n    {\n      \"neighbourhood\": \"South of Market\",\n      \"rating\": 5,\n      \"estimated_incidents_per_month\": 937.0\n    },\n    {\n      \"neighbourhood\": \"Sunset/Parkside\",\n      \"rating\": 3,\n      \"estimated_incidents_per_month\": 298.6\n    },\n    {\n      \"neighbourhood\": \"Tenderloin\",\n      \"rating\": 5,\n      \"estimated_incidents_per_month\": 1081.1\n    },\n    {\n      \"neighbourhood\": \"Treasure Island\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 35.9\n    },\n    {\n      \"neighbourhood\": \"Twin Peaks\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 47.8\n    },\n    {\n      \"neighbourhood\": \"Visitacion Valley\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 101.4\n    },\n    {\n      \"neighbourhood\": \"West of Twin Peaks\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 199.8\n    },\n    {\n      \"neighbourhood\": \"Western Addition\",\n      \"rating\": 3,\n      \"estimated_incidents_per_month\": 350.5\n    }\n  ]\n}",
+      "finish_reason": "STOP",
+      "validation": {
+        "skipped": [],
+        "invented": [],
+        "duplicates": [],
+        "invalid_rows": []
+      },
+      "validated_answers": [
+        {
+          "neighbourhood": "Bayview Hunters Point",
+          "rating": 4,
+          "estimated_incidents_per_month": 650.3
+        },
+        {
+          "neighbourhood": "Bernal Heights",
+          "rating": 2,
+          "estimated_incidents_per_month": 228.8
+        },
+        {
+          "neighbourhood": "Castro/Upper Market",
+          "rating": 2,
+          "estimated_incidents_per_month": 238.2
+        },
+        {
+          "neighbourhood": "Chinatown",
+          "rating": 2,
+          "estimated_incidents_per_month": 166.3
+        },
+        {
+          "neighbourhood": "Excelsior",
+          "rating": 2,
+          "estimated_incidents_per_month": 185.0
+        },
+        {
+          "neighbourhood": "Financial District/South Beach",
+          "rating": 4,
+          "estimated_incidents_per_month": 591.0
+        },
+        {
+          "neighbourhood": "Glen Park",
+          "rating": 1,
+          "estimated_incidents_per_month": 56.5
+        },
+        {
+          "neighbourhood": "Golden Gate Park",
+          "rating": 2,
+          "estimated_incidents_per_month": 133.0
+        },
+        {
+          "neighbourhood": "Haight Ashbury",
+          "rating": 2,
+          "estimated_incidents_per_month": 136.9
+        },
+        {
+          "neighbourhood": "Hayes Valley",
+          "rating": 2,
+          "estimated_incidents_per_month": 267.2
+        },
+        {
+          "neighbourhood": "Inner Richmond",
+          "rating": 1,
+          "estimated_incidents_per_month": 111.6
+        },
+        {
+          "neighbourhood": "Inner Sunset",
+          "rating": 1,
+          "estimated_incidents_per_month": 113.3
+        },
+        {
+          "neighbourhood": "Japantown",
+          "rating": 1,
+          "estimated_incidents_per_month": 76.1
+        },
+        {
+          "neighbourhood": "Lakeshore",
+          "rating": 2,
+          "estimated_incidents_per_month": 146.1
+        },
+        {
+          "neighbourhood": "Lincoln Park",
+          "rating": 1,
+          "estimated_incidents_per_month": 16.1
+        },
+        {
+          "neighbourhood": "Lone Mountain/USF",
+          "rating": 1,
+          "estimated_incidents_per_month": 119.6
+        },
+        {
+          "neighbourhood": "Marina",
+          "rating": 2,
+          "estimated_incidents_per_month": 265.5
+        },
+        {
+          "neighbourhood": "McLaren Park",
+          "rating": 1,
+          "estimated_incidents_per_month": 14.3
+        },
+        {
+          "neighbourhood": "Mission",
+          "rating": 5,
+          "estimated_incidents_per_month": 1024.3
+        },
+        {
+          "neighbourhood": "Mission Bay",
+          "rating": 2,
+          "estimated_incidents_per_month": 161.1
+        },
+        {
+          "neighbourhood": "Nob Hill",
+          "rating": 2,
+          "estimated_incidents_per_month": 276.9
+        },
+        {
+          "neighbourhood": "Noe Valley",
+          "rating": 1,
+          "estimated_incidents_per_month": 125.3
+        },
+        {
+          "neighbourhood": "North Beach",
+          "rating": 3,
+          "estimated_incidents_per_month": 309.9
+        },
+        {
+          "neighbourhood": "Oceanview/Merced/Ingleside",
+          "rating": 1,
+          "estimated_incidents_per_month": 106.8
+        },
+        {
+          "neighbourhood": "Outer Mission",
+          "rating": 2,
+          "estimated_incidents_per_month": 138.9
+        },
+        {
+          "neighbourhood": "Outer Richmond",
+          "rating": 2,
+          "estimated_incidents_per_month": 191.9
+        },
+        {
+          "neighbourhood": "Pacific Heights",
+          "rating": 2,
+          "estimated_incidents_per_month": 172.4
+        },
+        {
+          "neighbourhood": "Portola",
+          "rating": 1,
+          "estimated_incidents_per_month": 120.8
+        },
+        {
+          "neighbourhood": "Potrero Hill",
+          "rating": 2,
+          "estimated_incidents_per_month": 153.4
+        },
+        {
+          "neighbourhood": "Presidio",
+          "rating": 1,
+          "estimated_incidents_per_month": 7.2
+        },
+        {
+          "neighbourhood": "Presidio Heights",
+          "rating": 1,
+          "estimated_incidents_per_month": 66.3
+        },
+        {
+          "neighbourhood": "Russian Hill",
+          "rating": 2,
+          "estimated_incidents_per_month": 218.7
+        },
+        {
+          "neighbourhood": "Seacliff",
+          "rating": 1,
+          "estimated_incidents_per_month": 13.0
+        },
+        {
+          "neighbourhood": "South of Market",
+          "rating": 5,
+          "estimated_incidents_per_month": 937.0
+        },
+        {
+          "neighbourhood": "Sunset/Parkside",
+          "rating": 3,
+          "estimated_incidents_per_month": 298.6
+        },
+        {
+          "neighbourhood": "Tenderloin",
+          "rating": 5,
+          "estimated_incidents_per_month": 1081.1
+        },
+        {
+          "neighbourhood": "Treasure Island",
+          "rating": 1,
+          "estimated_incidents_per_month": 35.9
+        },
+        {
+          "neighbourhood": "Twin Peaks",
+          "rating": 1,
+          "estimated_incidents_per_month": 47.8
+        },
+        {
+          "neighbourhood": "Visitacion Valley",
+          "rating": 1,
+          "estimated_incidents_per_month": 101.4
+        },
+        {
+          "neighbourhood": "West of Twin Peaks",
+          "rating": 2,
+          "estimated_incidents_per_month": 199.8
+        },
+        {
+          "neighbourhood": "Western Addition",
+          "rating": 3,
+          "estimated_incidents_per_month": 350.5
+        }
+      ],
+      "metrics": {
+        "matched": 41,
+        "spearman": 0.932149365190145,
+        "llm_top_5": [
+          "Tenderloin",
+          "Mission",
+          "South of Market",
+          "Bayview Hunters Point",
+          "Financial District/South Beach"
+        ],
+        "top_5_overlap": 5,
+        "median_absolute_percentage_error": 0.0,
+        "percentage_error_rows": 41
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+  "request": {
+    "systemInstruction": {
+      "parts": [
+        {
+          "text": "You are answering an experiment about reported police incidents. Return only one JSON object with a neighbourhoods array. Each array entry must have exactly these keys: \"neighbourhood\", \"rating\", \"estimated_incidents_per_month\". Use the exact spelling of each listed neighbourhood and include each one once. The rating must be an integer from 1 (fewest reported incidents per month) to 5 (most), relative to the other neighbourhoods. The monthly estimate must be a finite non-negative number. Use the provided averages if present. Otherwise give your best estimates from memory. Do not use external sources or make claims about personal safety."
+        }
+      ]
+    },
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Rate and estimate the average monthly number of reported police incidents for each San Francisco Analysis Neighborhood over 2022–2024, based on the instructions above.\n\nNeighbourhoods in alphabetical order:\nBayview Hunters Point\nBernal Heights\nCastro/Upper Market\nChinatown\nExcelsior\nFinancial District/South Beach\nGlen Park\nGolden Gate Park\nHaight Ashbury\nHayes Valley\nInner Richmond\nInner Sunset\nJapantown\nLakeshore\nLincoln Park\nLone Mountain/USF\nMarina\nMcLaren Park\nMission\nMission Bay\nNob Hill\nNoe Valley\nNorth Beach\nOceanview/Merced/Ingleside\nOuter Mission\nOuter Richmond\nPacific Heights\nPortola\nPotrero Hill\nPresidio\nPresidio Heights\nRussian Hill\nSeacliff\nSouth of Market\nSunset/Parkside\nTenderloin\nTreasure Island\nTwin Peaks\nVisitacion Valley\nWest of Twin Peaks\nWestern Addition"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0,
+      "responseMimeType": "application/json",
+      "maxOutputTokens": 4096
+    }
+  },
+  "retrieved_at": "2026-11-30T19:51:09.317160+00:00",
+  "status_code": 200,
+  "data": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"neighbourhoods\": [\n    {\n      \"neighbourhood\": \"Bayview Hunters Point\",\n      \"rating\": 4,\n      \"estimated_incidents_per_month\": 450\n    },\n    {\n      \"neighbourhood\": \"Bernal Heights\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 150\n    },\n    {\n      \"neighbourhood\": \"Castro/Upper Market\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 200\n    },\n    {\n      \"neighbourhood\": \"Chinatown\",\n      \"rating\": 3,\n      \"estimated_incidents_per_month\": 250\n    },\n    {\n      \"neighbourhood\": \"Excelsior\",\n      \"rating\": 3,\n      \"estimated_incidents_per_month\": 220\n    },\n    {\n      \"neighbourhood\": \"Financial District/South Beach\",\n      \"rating\": 5,\n      \"estimated_incidents_per_month\": 750\n    },\n    {\n      \"neighbourhood\": \"Glen Park\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 60\n    },\n    {\n      \"neighbourhood\": \"Golden Gate Park\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 70\n    },\n    {\n      \"neighbourhood\": \"Haight Ashbury\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 180\n    },\n    {\n      \"neighbourhood\": \"Hayes Valley\",\n      \"rating\": 3,\n      \"estimated_incidents_per_month\": 240\n    },\n    {\n      \"neighbourhood\": \"Inner Richmond\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 130\n    },\n    {\n      \"neighbourhood\": \"Inner Sunset\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 120\n    },\n    {\n      \"neighbourhood\": \"Japantown\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 90\n    },\n    {\n      \"neighbourhood\": \"Lakeshore\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 80\n    },\n    {\n      \"neighbourhood\": \"Lincoln Park\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 20\n    },\n    {\n      \"neighbourhood\": \"Lone Mountain/USF\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 95\n    },\n    {\n      \"neighbourhood\": \"Marina\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 170\n    },\n    {\n      \"neighbourhood\": \"McLaren Park\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 30\n    },\n    {\n      \"neighbourhood\": \"Mission\",\n      \"rating\": 5,\n      \"estimated_incidents_per_month\": 850\n    },\n    {\n      \"neighbourhood\": \"Mission Bay\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 190\n    },\n    {\n      \"neighbourhood\": \"Nob Hill\",\n      \"rating\": 3,\n      \"estimated_incidents_per_month\": 320\n    },\n    {\n      \"neighbourhood\": \"Noe Valley\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 100\n    },\n    {\n      \"neighbourhood\": \"North Beach\",\n      \"rating\": 3,\n      \"estimated_incidents_per_month\": 280\n    },\n    {\n      \"neighbourhood\": \"Oceanview/Merced/Ingleside\",\n      \"rating\": 3,\n      \"estimated_incidents_per_month\": 260\n    },\n    {\n      \"neighbourhood\": \"Outer Mission\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 160\n    },\n    {\n      \"neighbourhood\": \"Outer Richmond\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 140\n    },\n    {\n      \"neighbourhood\": \"Pacific Heights\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 150\n    },\n    {\n      \"neighbourhood\": \"Portola\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 140\n    },\n    {\n      \"neighbourhood\": \"Potrero Hill\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 180\n    },\n    {\n      \"neighbourhood\": \"Presidio\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 40\n    },\n    {\n      \"neighbourhood\": \"Presidio Heights\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 50\n    },\n    {\n      \"neighbourhood\": \"Russian Hill\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 190\n    },\n    {\n      \"neighbourhood\": \"Seacliff\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 15\n    },\n    {\n      \"neighbourhood\": \"South of Market\",\n      \"rating\": 5,\n      \"estimated_incidents_per_month\": 1200\n    },\n    {\n      \"neighbourhood\": \"Sunset/Parkside\",\n      \"rating\": 3,\n      \"estimated_incidents_per_month\": 280\n    },\n    {\n      \"neighbourhood\": \"Tenderloin\",\n      \"rating\": 5,\n      \"estimated_incidents_per_month\": 1400\n    },\n    {\n      \"neighbourhood\": \"Treasure Island\",\n      \"rating\": 2,\n      \"estimated_incidents_per_month\": 110\n    },\n    {\n      \"neighbourhood\": \"Twin Peaks\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 70\n    },\n    {\n      \"neighbourhood\": \"Visitacion Valley\",\n      \"rating\": 3,\n      \"estimated_incidents_per_month\": 230\n    },\n    {\n      \"neighbourhood\": \"West of Twin Peaks\",\n      \"rating\": 1,\n      \"estimated_incidents_per_month\": 85\n    },\n    {\n      \"neighbourhood\": \"Western Addition\",\n      \"rating\": 4,\n      \"estimated_incidents_per_month\": 500\n    }\n  ]\n}",
+              "thoughtSignature": "EqQBCqEBAVjVB3voF5U55bDvxWKLbD9f2DZ2MkQdqDySQQvTWJlXFkLgjf20rHd3eRizinikhT6q5cuk3rtR5aMWQ2jM1r0Uz7mamsemw5Tg8ucd9pPn5XpgrcAo+X42SOVkORfOWgulO230TX4izTr08O8NhiwuLSodKHOBKTYnaid9tr+uDJ/oq9CGL1c0huDNY/2o+f8IQaZW5JDOQyQUZQTsMdA="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 332,
+      "candidatesTokenCount": 1680,
+      "totalTokenCount": 2012,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 332
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.5-flash-lite",
+    "responseId": "qtMNa9CMC42tmtkPmbeOuAI"
+  }
+}

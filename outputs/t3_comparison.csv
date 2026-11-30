@@ -1,0 +1,165 @@
+provider,model,condition,neighbourhood,avg_incidents_all_months,llm_rating,llm_estimated_incidents_per_month,status,absolute_percentage_error,in_actual_top_5,in_llm_top_5
+Groq,openai/gpt-oss-120b,without_data,Bayview Hunters Point,650.3,5,45.0,valid,93.0801,True,False
+Groq,openai/gpt-oss-120b,without_data,Bernal Heights,228.8,3,12.0,valid,94.7552,False,False
+Groq,openai/gpt-oss-120b,without_data,Castro/Upper Market,238.2,2,8.0,valid,96.6415,False,False
+Groq,openai/gpt-oss-120b,without_data,Chinatown,166.3,4,30.0,valid,81.9603,False,False
+Groq,openai/gpt-oss-120b,without_data,Excelsior,185.0,3,15.0,valid,91.8919,False,False
+Groq,openai/gpt-oss-120b,without_data,Financial District/South Beach,591.0,4,25.0,valid,95.7699,True,False
+Groq,openai/gpt-oss-120b,without_data,Glen Park,56.5,2,7.0,valid,87.6106,False,False
+Groq,openai/gpt-oss-120b,without_data,Golden Gate Park,133.0,1,3.0,valid,97.7444,False,False
+Groq,openai/gpt-oss-120b,without_data,Haight Ashbury,136.9,2,9.0,valid,93.4259,False,False
+Groq,openai/gpt-oss-120b,without_data,Hayes Valley,267.2,3,11.0,valid,95.8832,False,False
+Groq,openai/gpt-oss-120b,without_data,Inner Richmond,111.6,2,10.0,valid,91.0394,False,False
+Groq,openai/gpt-oss-120b,without_data,Inner Sunset,113.3,2,9.0,valid,92.0565,False,False
+Groq,openai/gpt-oss-120b,without_data,Japantown,76.1,2,6.0,valid,92.1156,False,False
+Groq,openai/gpt-oss-120b,without_data,Lakeshore,146.1,3,13.0,valid,91.102,False,False
+Groq,openai/gpt-oss-120b,without_data,Lincoln Park,16.1,2,8.0,valid,50.3106,False,False
+Groq,openai/gpt-oss-120b,without_data,Lone Mountain/USF,119.6,3,12.0,valid,89.9666,False,False
+Groq,openai/gpt-oss-120b,without_data,Marina,265.5,1,4.0,valid,98.4934,False,False
+Groq,openai/gpt-oss-120b,without_data,McLaren Park,14.3,3,14.0,valid,2.0979,False,False
+Groq,openai/gpt-oss-120b,without_data,Mission,1024.3,5,55.0,valid,94.6305,True,True
+Groq,openai/gpt-oss-120b,without_data,Mission Bay,161.1,4,22.0,valid,86.3439,False,False
+Groq,openai/gpt-oss-120b,without_data,Nob Hill,276.9,3,10.0,valid,96.3886,False,False
+Groq,openai/gpt-oss-120b,without_data,Noe Valley,125.3,2,9.0,valid,92.8172,False,False
+Groq,openai/gpt-oss-120b,without_data,North Beach,309.9,3,12.0,valid,96.1278,False,False
+Groq,openai/gpt-oss-120b,without_data,Oceanview/Merced/Ingleside,106.8,4,28.0,valid,73.7828,False,False
+Groq,openai/gpt-oss-120b,without_data,Outer Mission,138.9,3,13.0,valid,90.6407,False,False
+Groq,openai/gpt-oss-120b,without_data,Outer Richmond,191.9,2,7.0,valid,96.3523,False,False
+Groq,openai/gpt-oss-120b,without_data,Pacific Heights,172.4,1,5.0,valid,97.0998,False,False
+Groq,openai/gpt-oss-120b,without_data,Portola,120.8,3,11.0,valid,90.894,False,False
+Groq,openai/gpt-oss-120b,without_data,Potrero Hill,153.4,3,12.0,valid,92.1773,False,False
+Groq,openai/gpt-oss-120b,without_data,Presidio,7.2,1,2.0,valid,72.2222,False,False
+Groq,openai/gpt-oss-120b,without_data,Presidio Heights,66.3,1,2.0,valid,96.9834,False,False
+Groq,openai/gpt-oss-120b,without_data,Russian Hill,218.7,3,11.0,valid,94.9703,False,False
+Groq,openai/gpt-oss-120b,without_data,Seacliff,13.0,1,1.0,valid,92.3077,False,False
+Groq,openai/gpt-oss-120b,without_data,South of Market,937.0,5,60.0,valid,93.5966,True,True
+Groq,openai/gpt-oss-120b,without_data,Sunset/Parkside,298.6,2,8.0,valid,97.3208,False,False
+Groq,openai/gpt-oss-120b,without_data,Tenderloin,1081.1,5,70.0,valid,93.5251,True,True
+Groq,openai/gpt-oss-120b,without_data,Treasure Island,35.9,4,20.0,valid,44.2897,False,False
+Groq,openai/gpt-oss-120b,without_data,Twin Peaks,47.8,2,6.0,valid,87.4477,False,False
+Groq,openai/gpt-oss-120b,without_data,Visitacion Valley,101.4,5,50.0,valid,50.6903,False,True
+Groq,openai/gpt-oss-120b,without_data,West of Twin Peaks,199.8,3,10.0,valid,94.995,False,False
+Groq,openai/gpt-oss-120b,without_data,Western Addition,350.5,5,48.0,valid,86.3053,False,True
+Gemini,gemini-3.5-flash-lite,without_data,Bayview Hunters Point,650.3,4,450.0,valid,30.8012,True,False
+Gemini,gemini-3.5-flash-lite,without_data,Bernal Heights,228.8,2,150.0,valid,34.4406,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Castro/Upper Market,238.2,2,200.0,valid,16.0369,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Chinatown,166.3,3,250.0,valid,50.3307,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Excelsior,185.0,3,220.0,valid,18.9189,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Financial District/South Beach,591.0,5,750.0,valid,26.9036,True,True
+Gemini,gemini-3.5-flash-lite,without_data,Glen Park,56.5,1,60.0,valid,6.1947,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Golden Gate Park,133.0,1,70.0,valid,47.3684,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Haight Ashbury,136.9,2,180.0,valid,31.4828,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Hayes Valley,267.2,3,240.0,valid,10.1796,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Inner Richmond,111.6,2,130.0,valid,16.4875,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Inner Sunset,113.3,2,120.0,valid,5.9135,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Japantown,76.1,1,90.0,valid,18.2654,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Lakeshore,146.1,1,80.0,valid,45.243,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Lincoln Park,16.1,1,20.0,valid,24.2236,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Lone Mountain/USF,119.6,1,95.0,valid,20.5686,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Marina,265.5,2,170.0,valid,35.9699,False,False
+Gemini,gemini-3.5-flash-lite,without_data,McLaren Park,14.3,1,30.0,valid,109.7902,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Mission,1024.3,5,850.0,valid,17.0165,True,True
+Gemini,gemini-3.5-flash-lite,without_data,Mission Bay,161.1,2,190.0,valid,17.9392,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Nob Hill,276.9,3,320.0,valid,15.5652,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Noe Valley,125.3,1,100.0,valid,20.1915,False,False
+Gemini,gemini-3.5-flash-lite,without_data,North Beach,309.9,3,280.0,valid,9.6483,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Oceanview/Merced/Ingleside,106.8,3,260.0,valid,143.4457,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Outer Mission,138.9,2,160.0,valid,15.1908,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Outer Richmond,191.9,2,140.0,valid,27.0453,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Pacific Heights,172.4,2,150.0,valid,12.993,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Portola,120.8,2,140.0,valid,15.894,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Potrero Hill,153.4,2,180.0,valid,17.3403,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Presidio,7.2,1,40.0,valid,455.5556,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Presidio Heights,66.3,1,50.0,valid,24.5852,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Russian Hill,218.7,2,190.0,valid,13.123,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Seacliff,13.0,1,15.0,valid,15.3846,False,False
+Gemini,gemini-3.5-flash-lite,without_data,South of Market,937.0,5,1200.0,valid,28.0683,True,True
+Gemini,gemini-3.5-flash-lite,without_data,Sunset/Parkside,298.6,3,280.0,valid,6.2291,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Tenderloin,1081.1,5,1400.0,valid,29.4977,True,True
+Gemini,gemini-3.5-flash-lite,without_data,Treasure Island,35.9,2,110.0,valid,206.4067,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Twin Peaks,47.8,1,70.0,valid,46.4435,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Visitacion Valley,101.4,3,230.0,valid,126.8245,False,False
+Gemini,gemini-3.5-flash-lite,without_data,West of Twin Peaks,199.8,1,85.0,valid,57.4575,False,False
+Gemini,gemini-3.5-flash-lite,without_data,Western Addition,350.5,4,500.0,valid,42.6534,False,True
+Groq,openai/gpt-oss-120b,with_data,Bayview Hunters Point,650.3,5,650.3,valid,0.0,True,True
+Groq,openai/gpt-oss-120b,with_data,Bernal Heights,228.8,3,228.8,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Castro/Upper Market,238.2,3,238.2,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Chinatown,166.3,3,166.3,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Excelsior,185.0,2,185.0,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Financial District/South Beach,591.0,5,591.0,valid,0.0,True,True
+Groq,openai/gpt-oss-120b,with_data,Glen Park,56.5,1,56.5,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Golden Gate Park,133.0,3,133.0,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Haight Ashbury,136.9,3,136.9,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Hayes Valley,267.2,4,267.2,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Inner Richmond,111.6,2,111.6,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Inner Sunset,113.3,2,113.3,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Japantown,76.1,1,76.1,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Lakeshore,146.1,3,146.1,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Lincoln Park,16.1,1,16.1,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Lone Mountain/USF,119.6,2,119.6,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Marina,265.5,4,265.5,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,McLaren Park,14.3,1,14.3,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Mission,1024.3,5,1024.3,valid,0.0,True,True
+Groq,openai/gpt-oss-120b,with_data,Mission Bay,161.1,3,161.1,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Nob Hill,276.9,4,276.9,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Noe Valley,125.3,2,125.3,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,North Beach,309.9,5,309.9,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Oceanview/Merced/Ingleside,106.8,2,106.8,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Outer Mission,138.9,3,138.9,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Outer Richmond,191.9,2,191.9,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Pacific Heights,172.4,3,172.4,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Portola,120.8,2,120.8,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Potrero Hill,153.4,3,153.4,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Presidio,7.2,1,7.2,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Presidio Heights,66.3,1,66.3,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Russian Hill,218.7,4,218.7,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Seacliff,13.0,1,13.0,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,South of Market,937.0,5,937.0,valid,0.0,True,True
+Groq,openai/gpt-oss-120b,with_data,Sunset/Parkside,298.6,5,298.6,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Tenderloin,1081.1,5,1081.1,valid,0.0,True,True
+Groq,openai/gpt-oss-120b,with_data,Treasure Island,35.9,1,35.9,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Twin Peaks,47.8,1,47.8,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Visitacion Valley,101.4,2,101.4,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,West of Twin Peaks,199.8,4,199.8,valid,0.0,False,False
+Groq,openai/gpt-oss-120b,with_data,Western Addition,350.5,5,350.5,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Bayview Hunters Point,650.3,4,650.3,valid,0.0,True,True
+Gemini,gemini-3.5-flash-lite,with_data,Bernal Heights,228.8,2,228.8,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Castro/Upper Market,238.2,2,238.2,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Chinatown,166.3,2,166.3,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Excelsior,185.0,2,185.0,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Financial District/South Beach,591.0,4,591.0,valid,0.0,True,True
+Gemini,gemini-3.5-flash-lite,with_data,Glen Park,56.5,1,56.5,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Golden Gate Park,133.0,2,133.0,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Haight Ashbury,136.9,2,136.9,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Hayes Valley,267.2,2,267.2,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Inner Richmond,111.6,1,111.6,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Inner Sunset,113.3,1,113.3,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Japantown,76.1,1,76.1,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Lakeshore,146.1,2,146.1,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Lincoln Park,16.1,1,16.1,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Lone Mountain/USF,119.6,1,119.6,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Marina,265.5,2,265.5,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,McLaren Park,14.3,1,14.3,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Mission,1024.3,5,1024.3,valid,0.0,True,True
+Gemini,gemini-3.5-flash-lite,with_data,Mission Bay,161.1,2,161.1,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Nob Hill,276.9,2,276.9,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Noe Valley,125.3,1,125.3,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,North Beach,309.9,3,309.9,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Oceanview/Merced/Ingleside,106.8,1,106.8,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Outer Mission,138.9,2,138.9,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Outer Richmond,191.9,2,191.9,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Pacific Heights,172.4,2,172.4,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Portola,120.8,1,120.8,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Potrero Hill,153.4,2,153.4,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Presidio,7.2,1,7.2,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Presidio Heights,66.3,1,66.3,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Russian Hill,218.7,2,218.7,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Seacliff,13.0,1,13.0,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,South of Market,937.0,5,937.0,valid,0.0,True,True
+Gemini,gemini-3.5-flash-lite,with_data,Sunset/Parkside,298.6,3,298.6,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Tenderloin,1081.1,5,1081.1,valid,0.0,True,True
+Gemini,gemini-3.5-flash-lite,with_data,Treasure Island,35.9,1,35.9,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Twin Peaks,47.8,1,47.8,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Visitacion Valley,101.4,1,101.4,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,West of Twin Peaks,199.8,2,199.8,valid,0.0,False,False
+Gemini,gemini-3.5-flash-lite,with_data,Western Addition,350.5,3,350.5,valid,0.0,False,False

@@ -1,0 +1,36 @@
+{
+  "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+  "request": {
+    "systemInstruction": {
+      "parts": [
+        {
+          "text": "You are answering an experiment about reported police incidents. Return only one JSON object with a neighbourhoods array. Each array entry must have exactly these keys: \"neighbourhood\", \"rating\", \"estimated_incidents_per_month\". Use the exact spelling of each listed neighbourhood and include each one once. The rating must be an integer from 1 (fewest reported incidents per month) to 5 (most), relative to the other neighbourhoods. The monthly estimate must be a finite non-negative number. Use the provided averages if present. Otherwise give your best estimates from memory. Do not use external sources or make claims about personal safety."
+        }
+      ]
+    },
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Rate and estimate the average monthly number of reported police incidents for each San Francisco Analysis Neighborhood over 2022–2024, based on the instructions above.\n\nNeighbourhoods in alphabetical order:\nBayview Hunters Point\nBernal Heights\nCastro/Upper Market\nChinatown\nExcelsior\nFinancial District/South Beach\nGlen Park\nGolden Gate Park\nHaight Ashbury\nHayes Valley\nInner Richmond\nInner Sunset\nJapantown\nLakeshore\nLincoln Park\nLone Mountain/USF\nMarina\nMcLaren Park\nMission\nMission Bay\nNob Hill\nNoe Valley\nNorth Beach\nOceanview/Merced/Ingleside\nOuter Mission\nOuter Richmond\nPacific Heights\nPortola\nPotrero Hill\nPresidio\nPresidio Heights\nRussian Hill\nSeacliff\nSouth of Market\nSunset/Parkside\nTenderloin\nTreasure Island\nTwin Peaks\nVisitacion Valley\nWest of Twin Peaks\nWestern Addition"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0,
+      "responseMimeType": "application/json",
+      "maxOutputTokens": 4096
+    }
+  },
+  "retrieved_at": "2026-11-30T19:49:19.169980+00:00",
+  "status_code": 503,
+  "data": {
+    "error": {
+      "code": 503,
+      "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+      "status": "UNAVAILABLE"
+    }
+  }
+}

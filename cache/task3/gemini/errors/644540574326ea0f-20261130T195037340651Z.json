@@ -1,0 +1,36 @@
+{
+  "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent",
+  "request": {
+    "systemInstruction": {
+      "parts": [
+        {
+          "text": "You are answering an experiment about reported police incidents. Return only one JSON object with a neighbourhoods array. Each array entry must have exactly these keys: \"neighbourhood\", \"rating\", \"estimated_incidents_per_month\". Use the exact spelling of each listed neighbourhood and include each one once. The rating must be an integer from 1 (fewest reported incidents per month) to 5 (most), relative to the other neighbourhoods. The monthly estimate must be a finite non-negative number. Use the provided averages if present. Otherwise give your best estimates from memory. Do not use external sources or make claims about personal safety."
+        }
+      ]
+    },
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Rate and estimate the average monthly number of reported police incidents for each San Francisco Analysis Neighborhood over 2022–2024, based on the instructions above.\n\nNeighbourhoods in alphabetical order:\nBayview Hunters Point\nBernal Heights\nCastro/Upper Market\nChinatown\nExcelsior\nFinancial District/South Beach\nGlen Park\nGolden Gate Park\nHaight Ashbury\nHayes Valley\nInner Richmond\nInner Sunset\nJapantown\nLakeshore\nLincoln Park\nLone Mountain/USF\nMarina\nMcLaren Park\nMission\nMission Bay\nNob Hill\nNoe Valley\nNorth Beach\nOceanview/Merced/Ingleside\nOuter Mission\nOuter Richmond\nPacific Heights\nPortola\nPotrero Hill\nPresidio\nPresidio Heights\nRussian Hill\nSeacliff\nSouth of Market\nSunset/Parkside\nTenderloin\nTreasure Island\nTwin Peaks\nVisitacion Valley\nWest of Twin Peaks\nWestern Addition\n\nTask 1 reference averages in CSV format:\nneighbourhood,avg_incidents_all_months\nBayview Hunters Point,650.3\nBernal Heights,228.8\nCastro/Upper Market,238.2\nChinatown,166.3\nExcelsior,185.0\nFinancial District/South Beach,591.0\nGlen Park,56.5\nGolden Gate Park,133.0\nHaight Ashbury,136.9\nHayes Valley,267.2\nInner Richmond,111.6\nInner Sunset,113.3\nJapantown,76.1\nLakeshore,146.1\nLincoln Park,16.1\nLone Mountain/USF,119.6\nMarina,265.5\nMcLaren Park,14.3\nMission,1024.3\nMission Bay,161.1\nNob Hill,276.9\nNoe Valley,125.3\nNorth Beach,309.9\nOceanview/Merced/Ingleside,106.8\nOuter Mission,138.9\nOuter Richmond,191.9\nPacific Heights,172.4\nPortola,120.8\nPotrero Hill,153.4\nPresidio,7.2\nPresidio Heights,66.3\nRussian Hill,218.7\nSeacliff,13.0\nSouth of Market,937.0\nSunset/Parkside,298.6\nTenderloin,1081.1\nTreasure Island,35.9\nTwin Peaks,47.8\nVisitacion Valley,101.4\nWest of Twin Peaks,199.8\nWestern Addition,350.5\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0,
+      "responseMimeType": "application/json",
+      "maxOutputTokens": 4096
+    }
+  },
+  "retrieved_at": "2026-11-30T19:50:37.340651+00:00",
+  "status_code": 503,
+  "data": {
+    "error": {
+      "code": 503,
+      "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+      "status": "UNAVAILABLE"
+    }
+  }
+}
