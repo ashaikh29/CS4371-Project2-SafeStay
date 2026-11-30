@@ -102,4 +102,23 @@ incidents.city_monthly_totals()        # city's average incident total per calen
 incidents.neighbourhoods()             # the 41 neighbourhood names
 ```
 
+## 4. Task 6: best month to visit
 
+```bash
+python -m safestay.task6_best_months   # → outputs/t6_best_months.csv, outputs/t6_summary.txt
+```
+
+Needs `data/city_temperature.csv` (the Homework 2/4 file, committed) and the Task 1 table.
+Incident figures come from `incidents.city_monthly_totals()`; nothing is recomputed.
+
+For each month: San Francisco's average daily temperature over 2020–2024, its distance from
+70 °F, and the city's average monthly incident total over 2022–2024. Both measures are scaled
+to 0–1 across the 12 months (1 = best month on that measure) and combined as
+`score = 0.6 × temp_score + 0.4 × incident_score`. The top three are recommended.
+`t6_summary.txt` also shows the top three under other weightings.
+
+```python
+from safestay import task6_best_months
+task6_best_months.best_months()   # all 12 months ranked (used by the Task 5 assistant)
+task6_best_months.top_months()    # ['September', 'October', 'June']
+```
