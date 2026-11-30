@@ -89,6 +89,16 @@ def month_outlook(month: int | str) -> pd.DataFrame:
     return out.sort_values("avg_incidents", ascending=False, ignore_index=True)
 
 
+def exact_seasonal_ratio(month: int | str) -> pd.Series:
+    """Unrounded seasonal ratio per neighbourhood, for ranking only (the rounded
+    seasonal_ratio in month_outlook ties too often, e.g. several at 1.00)."""
+    m = month_number(month)
+    t = load_table()
+    in_month = t[t["month"] == m].groupby("neighbourhood")["total_incidents"].mean()
+    overall = t.groupby("neighbourhood")["total_incidents"].mean()
+    return (in_month / overall).where(overall > 0).rename("exact_seasonal_ratio")
+
+
 def city_monthly_totals() -> pd.DataFrame:
     """Per calendar month: the city's average monthly incident total, 2022-2024 (Task 6)."""
     t = load_table()

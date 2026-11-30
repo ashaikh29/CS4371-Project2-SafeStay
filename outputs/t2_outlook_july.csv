@@ -1,0 +1,42 @@
+neighbourhood,month,avg_incidents,avg_persons,avg_property,avg_other,share_of_city_pct,avg_incidents_all_months,seasonal_ratio,in_lists
+Tenderloin,July,1244.7,147.7,356.7,740.3,11.8,1081.1,1.15,most incidents
+Mission,July,1077.0,124.0,541.3,411.7,10.2,1024.3,1.05,most incidents
+South of Market,July,1000.0,101.7,389.3,509.0,9.5,937.0,1.07,most incidents
+Bayview Hunters Point,July,721.7,79.7,334.0,308.0,6.8,650.3,1.11,most incidents
+Financial District/South Beach,July,643.7,55.3,415.3,173.0,6.1,591.0,1.09,most incidents
+North Beach,July,356.0,19.3,276.7,60.0,3.4,309.9,1.15,
+Western Addition,July,344.3,36.0,186.3,122.0,3.3,350.5,0.98,
+Hayes Valley,July,322.3,22.7,224.7,75.0,3.1,267.2,1.21,largest seasonal increase
+Sunset/Parkside,July,316.7,21.7,206.3,88.7,3.0,298.6,1.06,
+Marina,July,315.7,13.0,226.3,76.3,3.0,265.5,1.19,largest seasonal increase
+Nob Hill,July,287.0,24.0,171.7,91.3,2.7,276.9,1.04,
+Bernal Heights,July,256.7,18.7,162.7,75.3,2.4,228.8,1.12,
+Russian Hill,July,250.7,8.3,198.3,44.0,2.4,218.7,1.15,
+Castro/Upper Market,July,246.7,18.7,159.0,69.0,2.3,238.2,1.04,
+West of Twin Peaks,July,229.3,11.7,160.0,57.7,2.2,199.8,1.15,
+Outer Richmond,July,195.7,15.3,137.7,42.7,1.9,191.9,1.02,
+Excelsior,July,192.3,16.3,112.7,63.3,1.8,185.0,1.04,
+Chinatown,July,191.0,16.0,110.3,64.7,1.8,166.3,1.15,
+Pacific Heights,July,181.7,8.0,127.3,46.3,1.7,172.4,1.05,
+Mission Bay,July,177.7,14.3,82.0,81.3,1.7,161.1,1.1,
+Potrero Hill,July,166.7,16.0,103.3,47.3,1.6,153.4,1.09,
+Haight Ashbury,July,161.3,10.7,111.7,39.0,1.5,136.9,1.18,largest seasonal increase
+Outer Mission,July,161.0,13.3,94.7,53.0,1.5,138.9,1.16,
+Lakeshore,July,154.3,10.0,104.7,39.7,1.5,146.1,1.06,
+Golden Gate Park,July,148.0,4.7,106.3,37.0,1.4,133.0,1.11,
+Noe Valley,July,147.7,4.7,112.7,30.3,1.4,125.3,1.18,
+Oceanview/Merced/Ingleside,July,128.7,13.0,80.0,35.7,1.2,106.8,1.2,largest seasonal increase
+Lone Mountain/USF,July,127.7,8.0,78.3,41.3,1.2,119.6,1.07,
+Portola,July,120.0,10.3,76.7,33.0,1.1,120.8,0.99,
+Inner Sunset,July,118.0,6.0,83.3,28.7,1.1,113.3,1.04,
+Inner Richmond,July,100.7,5.3,63.0,32.3,1.0,111.6,0.9,
+Visitacion Valley,July,98.3,11.7,52.0,34.7,0.9,101.4,0.97,
+Presidio Heights,July,77.0,1.7,57.7,17.7,0.7,66.3,1.16,
+Japantown,July,73.3,5.0,56.3,12.0,0.7,76.1,0.96,
+Glen Park,July,64.3,2.7,43.0,18.7,0.6,56.5,1.14,
+Twin Peaks,July,57.0,2.0,42.0,13.0,0.5,47.8,1.19,largest seasonal increase
+Treasure Island,July,41.3,7.7,17.0,16.7,0.4,35.9,1.15,fewest incidents
+McLaren Park,July,19.3,1.3,8.7,9.3,0.2,14.3,1.35,fewest incidents
+Seacliff,July,14.7,0.7,9.3,4.7,0.1,13.0,1.13,fewest incidents
+Lincoln Park,July,13.3,0.0,11.7,1.7,0.1,16.1,0.83,fewest incidents
+Presidio,July,6.7,0.0,5.3,1.3,0.1,7.2,0.92,fewest incidents

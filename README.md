@@ -26,6 +26,8 @@ cp .env.example .env
 |---|---|---|
 | `SOCRATA_APP_TOKEN` | Task 1 | Free. Sign in at data.sf.gov, then *Developer Settings → Create New App Token*. Without it, downloads may be throttled. |
 | `SPARK_DRIVER_MEMORY` | Task 1 | Optional, default `4g`. |
+| `GROQ_API_KEY` | Tasks 2, 3, 5, 8 | Free key from console.groq.com. Main LLM: `openai/gpt-oss-120b`. |
+| `SAFESTAY_LLM_PROVIDER` | Tasks 2, 3, 5, 8 | Optional. `groq` (default) or `openrouter` (backup if Groq is down; needs `OPENROUTER_API_KEY`). |
 
 `.env` is git-ignored; only `.env.example` (empty values) is committed. The code loads
 `.env` itself, and variables already set in your shell take precedence.
@@ -102,7 +104,44 @@ incidents.city_monthly_totals()        # city's average incident total per calen
 incidents.neighbourhoods()             # the 41 neighbourhood names
 ```
 
-## 4. Task 6: best month to visit
+## 4. Task 2: monthly neighbourhood outlook
+
+```bash
+python -m safestay.task2_outlook                          # July and December
+python -m safestay.task2_outlook --month March --month 8  # any months
+python -m safestay.task2_outlook --no-llm                 # tables only, no LLM call
+```
+
+For the chosen month, averaged over 2022–2024 (all figures from `safestay/incidents.py`):
+
+- **Level:** average incidents in that month and share of the city's total for that month.
+- **Seasonal change:** that average ÷ the neighbourhood's average over all 36 months
+  (above 1 = incidents rise in that month).
+- **Lists:** the 5 neighbourhoods with the most incidents, the 5 with the largest seasonal
+  increase, and the 5 with the fewest, each with the persons/property split. Neighbourhoods
+  averaging fewer than 20 incidents a month are left out of the seasonal list, because a few
+  extra reports make their ratio jump. The list is ranked on the unrounded ratio.
+- **Grounded explanation:** the 15 list rows go to `openai/gpt-oss-120b` on Groq as CSV text in
+  the user message, with temperature 0. The summary is shown only if it passes the checks in
+  `safestay/checks.py`; otherwise the LLM is asked again (up to 3 times) with the problem
+  named, and if it still fails only the tables are shown. The checks:
+  - **Number check:** every number in the summary must be one of the values sent. The check
+    is row-aware: a number written after a neighbourhood's name must be that
+    neighbourhood's value. Numbers written as words ("eleven") are checked too,
+    and comparisons the LLM would have to compute ("twice", "half") always fail. The years
+    2022–2024, 5 (the list size), 3 and 1 (the ratio threshold) are also allowed.
+  - **Wording check:** no "dangerous", "unsafe", "safe/safest" or similar wording.
+  - **Length check:** no empty or overlong reply.
+
+**Outputs:** `outputs/t2_outlook_<month>.csv` (every neighbourhood, with the lists it is in)
+and `outputs/t2_summary_<month>.md` (summary, the three tables, sources and retrieval time).
+
+LLM calls go through `safestay/llm.py` (one HTTPS request per call, no SDK). Every response
+is cached in `cache/llm/` with its retrieval time, so re-running a month costs no API calls.
+`reasoning_effort` is set to `low` so the model's hidden reasoning doesn't use up the reply's
+token budget.
+
+## 5. Task 6: best month to visit
 
 ```bash
 python -m safestay.task6_best_months   # → outputs/t6_best_months.csv, outputs/t6_summary.txt
