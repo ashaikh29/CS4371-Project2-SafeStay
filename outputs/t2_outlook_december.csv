@@ -1,0 +1,42 @@
+neighbourhood,month,avg_incidents,avg_persons,avg_property,avg_other,share_of_city_pct,avg_incidents_all_months,seasonal_ratio,in_lists
+Tenderloin,December,989.3,119.0,289.3,581.0,11.1,1081.1,0.92,most incidents
+Mission,December,980.0,109.0,467.0,404.0,11.0,1024.3,0.96,most incidents
+South of Market,December,852.3,80.3,339.7,432.3,9.6,937.0,0.91,most incidents
+Bayview Hunters Point,December,585.7,57.0,283.7,245.0,6.6,650.3,0.9,most incidents
+Financial District/South Beach,December,566.7,38.3,344.3,184.0,6.4,591.0,0.96,most incidents
+Western Addition,December,320.7,26.7,187.3,106.7,3.6,350.5,0.91,
+North Beach,December,281.3,14.0,215.3,52.0,3.2,309.9,0.91,
+Nob Hill,December,277.0,31.3,167.0,78.7,3.1,276.9,1.0,
+Sunset/Parkside,December,270.0,18.0,170.3,81.7,3.0,298.6,0.9,
+Hayes Valley,December,242.0,21.0,156.0,65.0,2.7,267.2,0.91,
+Marina,December,239.3,16.7,157.7,65.0,2.7,265.5,0.9,
+Russian Hill,December,218.7,9.0,170.7,39.0,2.5,218.7,1.0,
+Castro/Upper Market,December,211.3,22.0,129.3,60.0,2.4,238.2,0.89,
+Bernal Heights,December,183.7,12.0,124.0,47.7,2.1,228.8,0.8,
+Excelsior,December,171.3,19.7,98.0,53.7,1.9,185.0,0.93,
+Pacific Heights,December,170.3,7.0,128.0,35.3,1.9,172.4,0.99,
+Outer Richmond,December,168.7,11.3,110.0,47.3,1.9,191.9,0.88,
+Chinatown,December,166.7,14.7,97.7,54.3,1.9,166.3,1.0,largest seasonal increase
+West of Twin Peaks,December,165.0,10.0,105.3,49.7,1.9,199.8,0.83,
+Lakeshore,December,144.0,11.3,93.0,39.7,1.6,146.1,0.99,
+Potrero Hill,December,134.7,9.3,81.3,44.0,1.5,153.4,0.88,
+Haight Ashbury,December,133.0,6.0,90.3,36.7,1.5,136.9,0.97,
+Mission Bay,December,126.7,15.3,57.0,54.3,1.4,161.1,0.79,
+Outer Mission,December,125.0,14.0,72.3,38.7,1.4,138.9,0.9,
+Noe Valley,December,120.0,6.0,81.7,32.3,1.3,125.3,0.96,
+Inner Richmond,December,113.3,4.0,74.7,34.7,1.3,111.6,1.02,largest seasonal increase
+Inner Sunset,December,112.0,4.0,74.7,33.3,1.3,113.3,0.99,
+Golden Gate Park,December,103.0,5.0,74.7,23.3,1.2,133.0,0.77,
+Portola,December,102.7,9.0,67.0,26.7,1.2,120.8,0.85,
+Lone Mountain/USF,December,100.7,8.3,61.3,31.0,1.1,119.6,0.84,
+Oceanview/Merced/Ingleside,December,100.0,11.3,61.0,27.7,1.1,106.8,0.94,
+Visitacion Valley,December,97.0,13.3,49.7,34.0,1.1,101.4,0.96,
+Presidio Heights,December,87.3,4.0,63.7,19.7,1.0,66.3,1.32,largest seasonal increase
+Japantown,December,79.0,3.7,61.7,13.7,0.9,76.1,1.04,largest seasonal increase
+Glen Park,December,56.7,4.7,35.7,16.3,0.6,56.5,1.0,largest seasonal increase
+Twin Peaks,December,40.7,0.0,26.7,14.0,0.5,47.8,0.85,
+Treasure Island,December,30.3,4.7,14.0,11.7,0.3,35.9,0.85,fewest incidents
+McLaren Park,December,16.3,2.7,6.7,7.0,0.2,14.3,1.14,fewest incidents
+Lincoln Park,December,13.3,0.3,12.0,1.0,0.1,16.1,0.83,fewest incidents
+Seacliff,December,9.3,0.0,7.0,2.3,0.1,13.0,0.72,fewest incidents
+Presidio,December,5.7,1.3,3.7,0.7,0.1,7.2,0.78,fewest incidents
