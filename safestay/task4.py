@@ -96,10 +96,11 @@ def write_text(path: Path, text: str) -> None:
 
 
 def fetch_json(source: str, url: str, params: dict, *, cache_only: bool = False,
-               refresh: bool = False, api_key: str | None = None) -> dict:
+               refresh: bool = False, api_key: str | None = None, cache_group: str = "task4",
+               read_timeout: int = 20) -> dict:
     """Reuse timestamped replies and fall back to the latest success on a refresh failure."""
     request_id = http_cache.cache_key(url, params)
-    directory = config.CACHE_DIR / "task4" / source / request_id
+    directory = config.CACHE_DIR / cache_group / source / request_id
     cached = sorted(directory.glob("*.json"), reverse=True)
     if cached and (cache_only or not refresh):
         return {**json.loads(cached[0].read_text(encoding="utf-8")), "mode": "cache"}
@@ -113,7 +114,7 @@ def fetch_json(source: str, url: str, params: dict, *, cache_only: bool = False,
     try:
         response = requests.get(url, params=query, headers={
             "User-Agent": http_cache.USER_AGENT, "Accept": "application/json",
-        }, timeout=(8, 20), allow_redirects=False)
+        }, timeout=(8, read_timeout), allow_redirects=False)
     except requests.RequestException as exc:
         error = f"{source}: {type(exc).__name__}"
     else:
@@ -126,7 +127,8 @@ def fetch_json(source: str, url: str, params: dict, *, cache_only: bool = False,
         record = {"url": url, "params": params, "retrieved_at": received.isoformat(),
                   "status_code": response.status_code, "data": data}
         filename = f"{received:%Y%m%dT%H%M%S%fZ}.json"
-        if 200 <= response.status_code < 300 and isinstance(data, dict) and not data.get("error"):
+        if (200 <= response.status_code < 300 and isinstance(data, dict)
+                and not data.get("error") and not data.get("remark")):
             write_text(directory / filename, json.dumps(record, ensure_ascii=False) + "\n")
             return {**record, "mode": "live"}
         write_text(directory / "errors" / filename, json.dumps(record, ensure_ascii=False) + "\n")
