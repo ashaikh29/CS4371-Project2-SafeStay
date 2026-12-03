@@ -27,7 +27,10 @@ cp .env.example .env
 | `SOCRATA_APP_TOKEN` | Task 1 | Free. Sign in at data.sf.gov, then *Developer Settings → Create New App Token*. Without it, downloads may be throttled. |
 | `SPARK_DRIVER_MEMORY` | Task 1 | Optional, default `4g`. |
 | `GROQ_API_KEY` | Tasks 2, 3, 5, 8 | Free key from console.groq.com. Main LLM: `openai/gpt-oss-120b`. |
-| `SAFESTAY_LLM_PROVIDER` | Tasks 2, 3, 5, 8 | Optional. `groq` (default) or `openrouter` (backup if Groq is down; needs `OPENROUTER_API_KEY`). |
+| `SAFESTAY_LLM_PROVIDER` | Task 2 | Optional. `groq` (default) or `openrouter` (backup if Groq is down; needs `OPENROUTER_API_KEY`). Task 8 currently calls Groq directly. |
+| `GEMINI_API_KEY` | Task 3 | Key for new Gemini comparison requests. Cached results can be reused without it. |
+| `OPENROUTER_API_KEY` | Task 2 backup | Optional key if using OpenRouter as the backup provider. |
+| `SERPAPI_API_KEY` | Task 4 backup | Optional key for the SerpApi hotel-price fallback. |
 
 `.env` is git-ignored; only `.env.example` (empty values) is committed. The code loads
 `.env` itself, and variables already set in your shell take precedence.
@@ -161,3 +164,57 @@ from safestay import task6_best_months
 task6_best_months.best_months()   # all 12 months ranked (used by the Task 5 assistant)
 task6_best_months.top_months()    # ['September', 'October', 'June']
 ```
+
+## 6. Task 8 — Places to visit and neighbourhoods
+
+Task 8 combines named OpenStreetMap attractions, the Task 2 monthly incident outlook,
+and the Task 4 hotel search. Install the project dependencies as described in README.md
+and set `GROQ_API_KEY` in `.env` for the grounded explanation.
+
+```bash
+python3 -m safestay.task8 --month December --check-in 2026-12-14 --nights 3 --guests 2 --budget 180
+python3 -m safestay.task8 --month July --check-in 2026-12-14 --nights 3 --guests 2 --budget 180
+```
+
+The month selects the historical incident averages. The check-in date selects the hotel
+quotes, so it can differ from the outlook month. Choose a future check-in within about
+11 months for a live run. The examples use the stay already cached by Task 4. Change
+the dates to a future stay when they are no longer bookable. Prices describe one room
+for the requested number of adults and exclude separately charged fees and taxes.
+
+The command writes `outputs/t8_attractions_<month>.csv`,
+`outputs/t8_neighbourhoods_<month>.csv`, and `outputs/t8_summary_<month>.md`.
+Use `--cache-only` to reuse previously saved Overpass and hotel responses without API
+calls. `--refresh` requests fresh Overpass and hotel data and falls back to cached data
+if a service fails. Responses include retrieval timestamps. If the LLM is unavailable
+or its explanation fails the number or wording checks, the summary file contains the
+ranked tables without an LLM explanation.
+
+### How rankings work
+
+The Overpass query collects named museums, galleries, viewpoints, zoos, aquariums,
+theme parks, attractions, and parks. Task 4's point-in-polygon function assigns each
+place to a San Francisco analysis neighbourhood. Its haversine function counts the
+sampled hotels within 1 km and finds the cheapest nearby quote. A Wikipedia or
+Wikidata tag is recorded as a single indicator.
+
+Each numeric factor is scaled from 0 to 1 across the current result set. A lower
+incident count or median hotel price receives a higher scaled value. When all
+available values are equal, they receive 1. Missing values receive 0. The weights are
+choices for this project and should be explained in the report.
+
+- Attraction score: 40% Wikipedia/Wikidata indicator, 35% lower neighbourhood
+  reported incident count, and 25% number of nearby hotels.
+- Neighbourhood score: 35% attraction count, 30% lower reported incident count,
+  25% number of hotels within budget, and 10% lower median nightly price among
+  hotels within budget. A neighbourhood with no qualifying quoted hotel gets 0 for
+  the price factor.
+
+The rankings describe the available OpenStreetMap and hotel samples and are relative to
+the chosen month and budget. Reported incidents count police reports and do not directly
+measure visitor risk. The number of hotels nearby includes retrieved hotels without a price;
+the cheapest hotel and affordable hotel counts use only available quotes.
+
+For Task 5, `recommendations(month, budget, hotels)` accepts the `HotelRates` list
+returned by Task 4 and returns the ranked attraction and neighbourhood tables and
+OpenStreetMap source details. The map should credit © OpenStreetMap contributors.
