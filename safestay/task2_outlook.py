@@ -131,14 +131,15 @@ def user_prompt(month: str, rows: pd.DataFrame, feedback: str | None) -> str:
     return prompt
 
 
-def grounded_summary(month: str, rows: pd.DataFrame) -> tuple[str | None, CheckResult | None,
-                                                               list[dict]]:
+def grounded_summary(month: str, rows: pd.DataFrame, *, cache_only: bool = False
+                     ) -> tuple[str | None, CheckResult | None, list[dict]]:
     """Ask the LLM for a summary; return it only if it passes the number and wording checks."""
     attempts: list[dict] = []
     feedback = None
     last_check = None
     for attempt in range(1, MAX_ATTEMPTS + 1):
-        reply = llm.chat(SYSTEM_PROMPT, user_prompt(month, rows[LLM_COLUMNS], feedback))
+        reply = llm.chat(SYSTEM_PROMPT, user_prompt(month, rows[LLM_COLUMNS], feedback),
+                         cache_only=cache_only)
         check = check_text(reply["text"], rows[LLM_COLUMNS], extra=ALLOWED_EXTRA_NUMBERS)
         n_words = len(reply["text"].split())
         if n_words > MAX_WORDS:

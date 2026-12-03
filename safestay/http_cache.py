@@ -13,6 +13,8 @@ import json
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+from tempfile import NamedTemporaryFile
+from threading import Lock
 from urllib.parse import urlparse
 
 import requests
@@ -21,6 +23,7 @@ MIN_SECONDS_BETWEEN_CALLS = 1.0
 USER_AGENT = "SafeStay-CS4371-student-project/1.0"
 
 _last_call: dict[str, float] = {}
+_throttle_lock = Lock()
 
 
 class PermanentHTTPError(RuntimeError):
@@ -34,10 +37,11 @@ def cache_key(url: str, params: dict | None) -> str:
 
 
 def _throttle(host: str) -> None:
-    wait = MIN_SECONDS_BETWEEN_CALLS - (time.monotonic() - _last_call.get(host, 0.0))
-    if wait > 0:
-        time.sleep(wait)
-    _last_call[host] = time.monotonic()
+    with _throttle_lock:
+        wait = MIN_SECONDS_BETWEEN_CALLS - (time.monotonic() - _last_call.get(host, 0.0))
+        if wait > 0:
+            time.sleep(wait)
+        _last_call[host] = time.monotonic()
 
 
 def get_json(url: str, cache_file: Path, params: dict | None = None,
@@ -102,8 +106,8 @@ def _cached_request(method: str, url: str, cache_file: Path, params: dict | None
         "data": data,
     }
     cache_file.parent.mkdir(parents=True, exist_ok=True)
-    tmp = cache_file.with_suffix(cache_file.suffix + ".tmp")
-    tmp.write_text(json.dumps(record))
-    tmp.replace(cache_file)  # atomic: a half-written file is never mistaken for a cached one
+    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=cache_file.parent, delete=False) as tmp:
+        json.dump(record, tmp)
+    Path(tmp.name).replace(cache_file)  # atomic, including concurrent writes
     record["from_cache"] = False
     return record

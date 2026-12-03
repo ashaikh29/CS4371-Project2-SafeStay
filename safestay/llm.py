@@ -31,12 +31,13 @@ PROVIDERS = {
 
 
 def default_provider() -> str:
-    return os.environ.get("SAFESTAY_LLM_PROVIDER", "groq").strip().lower()
+    return os.environ.get("SAFESTAY_LLM_PROVIDER", "").strip().lower() or "groq"
 
 
 def chat(system: str, user: str, *, provider: str | None = None, model: str | None = None,
          temperature: float = 0.0, max_tokens: int = 8192,
-         reasoning_effort: str | None = "low", refresh: bool = False) -> dict:
+         reasoning_effort: str | None = "low", refresh: bool = False,
+         cache_only: bool = False, json_object: bool = False) -> dict:
     """Send one chat request and return a dict with the reply text and where it came from.
 
     gpt-oss is a reasoning model: it "thinks" before answering, and those hidden tokens
@@ -51,9 +52,6 @@ def chat(system: str, user: str, *, provider: str | None = None, model: str | No
         raise ValueError(f"Unknown LLM provider {provider!r}; choose from {list(PROVIDERS)}")
     spec = PROVIDERS[provider]
     key = os.environ.get(spec["key_env"])
-    if not key:
-        raise RuntimeError(f"{spec['key_env']} is not set. Add it to .env (see .env.example).")
-
     body = {
         "model": model or spec["model"],
         "messages": [{"role": "system", "content": system},
@@ -63,9 +61,16 @@ def chat(system: str, user: str, *, provider: str | None = None, model: str | No
     }
     if reasoning_effort and "gpt-oss" in body["model"]:
         body["reasoning_effort"] = reasoning_effort
+    if json_object:
+        body["response_format"] = {"type": "json_object"}
     digest = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()[:20]
     cache_file = config.CACHE_DIR / "llm" / provider / f"{digest}.json"
 
+    if not (cache_file.is_file() and not refresh):
+        if cache_only:
+            raise RuntimeError("No cached reply for this request.")
+        if not key:
+            raise RuntimeError(f"{spec['key_env']} is not set. Add it to .env (see .env.example).")
     record = post_json(spec["url"], cache_file, body,
                        headers={"Authorization": f"Bearer {key}"}, refresh=refresh)
     data = record["data"]

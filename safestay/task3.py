@@ -106,9 +106,14 @@ def request_details(provider: str, model: str, prompt: str) -> tuple[str, str, d
     )
 
 
-def cached_response(provider: str, model: str, prompt: str, cache_only: bool) -> dict:
+def cached_response(provider: str, model: str, prompt: str, cache_only: bool, *,
+                    system_prompt: str = SYSTEM_PROMPT, cache_group: str = "task3") -> dict:
     url, key_var, payload = request_details(provider, model, prompt)
-    directory = config.CACHE_DIR / "task3" / provider.lower()
+    if provider == "Groq":
+        payload["messages"][0]["content"] = system_prompt
+        if system_prompt != SYSTEM_PROMPT:
+            del payload["response_format"]
+    directory = config.CACHE_DIR / cache_group / provider.lower()
     request_id = http_cache.cache_key(url, payload)
     path = directory / f"{request_id}.json"
     if path.exists():

@@ -1,7 +1,7 @@
 # SafeStay: CS4371 Group Project 2 (San Francisco)
 
-An LLM-assisted trip planner for San Francisco built on open city data. This README covers setup
-and **Task 1 (incident data pipeline with Spark)**. Later tasks will be added here as they are built.
+An LLM-assisted trip planner for San Francisco built on open city data. This README covers project setup,
+the data pipeline, and how to run the task modules and Streamlit assistant.
 
 ## 1. Install
 
@@ -161,3 +161,18 @@ from safestay import task6_best_months
 task6_best_months.best_months()   # all 12 months ranked (used by the Task 5 assistant)
 task6_best_months.top_months()    # ['September', 'October', 'June']
 ```
+
+## 6. Task 8: places to visit and neighbourhoods
+
+The recommendations use OpenStreetMap attractions, DataSF boundaries, Task 2 monthly reported-incident averages, and Task 4 hotel rates. The saved hotel sample uses December 14–17, 2026, three nights, two adults and a nightly budget of $180.
+
+```bash
+python -m safestay.task8 --month July --check-in 2026-12-14 --cache-only
+python -m safestay.task8 --month December --check-in 2026-12-14 --cache-only
+```
+
+Each run writes the ranked attractions and neighbourhood CSVs and a Markdown summary in `outputs/`.
+
+## 7. Task 5: Streamlit assistant and JSON API
+
+Install `server/requirements.txt`, configure `.env` for live LLM requests, and run `python -m server.api` from the repository root. See the [server guide](server/README.md) for the browser app, endpoint payloads and verification commands.
