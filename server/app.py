@@ -15,6 +15,7 @@ if str(Path(__file__).resolve().parents[1]) not in sys.path:
 
 from safestay import task4
 from server import assistant, services as svc
+from server import demo_pages
 
 
 def show_answer(answer: dict) -> None:
@@ -121,5 +122,13 @@ def map_page() -> None:
 
 st.set_page_config(page_title="SafeStay", layout="wide")
 st.title("SafeStay · San Francisco")
-st.navigation([st.Page(chat_page, title="Chat", default=True), st.Page(map_page, title="Map", url_path="map")],
-              position="top").run()
+st.navigation([
+    st.Page(chat_page, title="Chat", default=True),
+    st.Page(map_page, title="Map", url_path="map"),
+    st.Page(demo_pages.outlook_page, title="Outlook", url_path="outlook"),
+    st.Page(demo_pages.hotels_page, title="Hotels", url_path="hotels"),
+    st.Page(demo_pages.best_months_page, title="Best months", url_path="best-months"),
+    st.Page(demo_pages.llm_check_page, title="LLM check", url_path="llm-check"),
+], position="top").run()
+
+
