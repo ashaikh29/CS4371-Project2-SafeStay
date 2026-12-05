@@ -176,3 +176,21 @@ Each run writes the ranked attractions and neighbourhood CSVs and a Markdown sum
 ## 7. Task 5: Streamlit assistant and JSON API
 
 Install `server/requirements.txt`, configure `.env` for live LLM requests, and run `python -m server.api` from the repository root. See the [server guide](server/README.md) for the browser app, endpoint payloads and verification commands.
+
+## 8. Task 7: assistant evaluation
+
+The hand-labelled requests are in `data/t7_test_set.json`. The evaluation uses the
+assistant's chat function with a fresh conversation for each request and the test set's
+fixed reference date. Use the Python 3.10+ environment described in the server guide.
+
+```bash
+python -m safestay.task7_evaluation
+```
+
+The default cache-first run uses saved responses where available and may make Groq or
+other API requests. `--mode cache-only` avoids network requests, but reports requests
+as unavailable when their exact responses are absent from the cache. Each completed
+request is written to `outputs/t7_evaluation.csv` with its labelled and extracted
+fields, action, number-check results, elapsed time and HTTP request count. Existing
+results are replaced by a new run. See `outputs/t7_results.md` for the documented run's
+results and failure analysis; update that analysis if reporting a different run.
