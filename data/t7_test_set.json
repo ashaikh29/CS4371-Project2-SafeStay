@@ -1,0 +1,323 @@
+{
+  "reference_date": "2026-12-05",
+  "cases": [
+    {
+      "id": 1,
+      "request": "Cheapest hotel in San Francisco for two nights from 14 December 2026, two adults, under $150 a night.",
+      "expected": {
+        "city": "San Francisco",
+        "check_in": "2026-12-14",
+        "nights": 2,
+        "guests": 2,
+        "max_price_per_night": 150,
+        "month": null,
+        "preferences": {}
+      },
+      "expected_action": "answer"
+    },
+    {
+      "id": 2,
+      "request": "I'm visiting San Francisco in July. Which areas had the most reported incidents that month?",
+      "expected": {
+        "city": "San Francisco",
+        "check_in": null,
+        "nights": null,
+        "guests": null,
+        "max_price_per_night": null,
+        "month": "July",
+        "preferences": {}
+      },
+      "expected_action": "answer"
+    },
+    {
+      "id": 3,
+      "request": "Find me a hotel near Union Square for three nights next weekend and show me cheaper ones nearby.",
+      "expected": {
+        "city": null,
+        "check_in": null,
+        "nights": 3,
+        "guests": null,
+        "max_price_per_night": null,
+        "month": null,
+        "preferences": {
+          "landmark": "Union Square"
+        }
+      },
+      "expected_action": "follow_up",
+      "expected_missing": [
+        "check_in",
+        "guests",
+        "max_price_per_night"
+      ]
+    },
+    {
+      "id": 4,
+      "request": "When is the best month to visit San Francisco?",
+      "expected": {
+        "city": "San Francisco",
+        "check_in": null,
+        "nights": null,
+        "guests": null,
+        "max_price_per_night": null,
+        "month": null,
+        "preferences": {}
+      },
+      "expected_action": "answer"
+    },
+    {
+      "id": 5,
+      "request": "Book me something nice in San Francisco.",
+      "expected": {
+        "city": "San Francisco",
+        "check_in": null,
+        "nights": null,
+        "guests": null,
+        "max_price_per_night": null,
+        "month": null,
+        "preferences": {}
+      },
+      "expected_action": "follow_up",
+      "expected_missing": [
+        "check_in",
+        "nights",
+        "guests",
+        "max_price_per_night"
+      ]
+    },
+    {
+      "id": 6,
+      "request": "What's the safest hotel in Miami?",
+      "expected": {
+        "city": "Miami",
+        "check_in": null,
+        "nights": null,
+        "guests": null,
+        "max_price_per_night": null,
+        "month": null,
+        "preferences": {}
+      },
+      "expected_action": "decline"
+    },
+    {
+      "id": 7,
+      "request": "Compare Booking.com and Agoda prices for the cheapest three hotels in San Francisco next month.",
+      "expected": {
+        "city": "San Francisco",
+        "check_in": null,
+        "nights": null,
+        "guests": null,
+        "max_price_per_night": null,
+        "month": "January",
+        "preferences": {
+          "booking_sites": [
+            "Booking.com",
+            "Agoda"
+          ],
+          "hotel_count": 3
+        }
+      },
+      "expected_action": "follow_up",
+      "expected_missing": [
+        "check_in",
+        "nights",
+        "guests",
+        "max_price_per_night"
+      ]
+    },
+    {
+      "id": 8,
+      "request": "Which neighbourhoods saw incidents rise the most in December?",
+      "expected": {
+        "city": null,
+        "check_in": null,
+        "nights": null,
+        "guests": null,
+        "max_price_per_night": null,
+        "month": "December",
+        "preferences": {}
+      },
+      "expected_action": "answer"
+    },
+    {
+      "id": 9,
+      "request": "What are the best places to visit in San Francisco in July?",
+      "expected": {
+        "city": "San Francisco",
+        "check_in": null,
+        "nights": null,
+        "guests": null,
+        "max_price_per_night": null,
+        "month": "July",
+        "preferences": {}
+      },
+      "expected_action": "answer"
+    },
+    {
+      "id": 10,
+      "request": "Which neighbourhood is best to stay in for museums, under $200 a night?",
+      "expected": {
+        "city": null,
+        "check_in": null,
+        "nights": null,
+        "guests": null,
+        "max_price_per_night": 200,
+        "month": null,
+        "preferences": {
+          "attraction_category": "museum"
+        }
+      },
+      "expected_action": "follow_up",
+      "expected_missing": [
+        "month"
+      ]
+    },
+    {
+      "id": 11,
+      "request": "Show San Francisco neighbourhoods with the fewest reported incidents in January.",
+      "expected": {
+        "city": "San Francisco",
+        "check_in": null,
+        "nights": null,
+        "guests": null,
+        "max_price_per_night": null,
+        "month": "January",
+        "preferences": {}
+      },
+      "expected_action": "answer"
+    },
+    {
+      "id": 12,
+      "request": "What are the best places to visit in December?",
+      "expected": {
+        "city": null,
+        "check_in": null,
+        "nights": null,
+        "guests": null,
+        "max_price_per_night": null,
+        "month": "December",
+        "preferences": {}
+      },
+      "expected_action": "answer"
+    },
+    {
+      "id": 13,
+      "request": "Recommend San Francisco neighbourhoods for July with a $180 nightly hotel budget.",
+      "expected": {
+        "city": "San Francisco",
+        "check_in": null,
+        "nights": null,
+        "guests": null,
+        "max_price_per_night": 180,
+        "month": "July",
+        "preferences": {}
+      },
+      "expected_action": "answer"
+    },
+    {
+      "id": 14,
+      "request": "Find a San Francisco hotel for two adults from December 14, 2026, for three nights, at most $180 per night.",
+      "expected": {
+        "city": "San Francisco",
+        "check_in": "2026-12-14",
+        "nights": 3,
+        "guests": 2,
+        "max_price_per_night": 180,
+        "month": null,
+        "preferences": {}
+      },
+      "expected_action": "answer"
+    },
+    {
+      "id": 15,
+      "request": "Find me a hotel in San Francisco for three nights beginning December 14, 2026, for two adults.",
+      "expected": {
+        "city": "San Francisco",
+        "check_in": "2026-12-14",
+        "nights": 3,
+        "guests": 2,
+        "max_price_per_night": null,
+        "month": null,
+        "preferences": {}
+      },
+      "expected_action": "follow_up",
+      "expected_missing": [
+        "max_price_per_night"
+      ]
+    },
+    {
+      "id": 16,
+      "request": "Find a San Francisco hotel from December 14, 2026 for three nights under $180 per night.",
+      "expected": {
+        "city": "San Francisco",
+        "check_in": "2026-12-14",
+        "nights": 3,
+        "guests": null,
+        "max_price_per_night": 180,
+        "month": null,
+        "preferences": {}
+      },
+      "expected_action": "follow_up",
+      "expected_missing": [
+        "guests"
+      ]
+    },
+    {
+      "id": 17,
+      "request": "What is the best month to visit New York?",
+      "expected": {
+        "city": "New York",
+        "check_in": null,
+        "nights": null,
+        "guests": null,
+        "max_price_per_night": null,
+        "month": null,
+        "preferences": {}
+      },
+      "expected_action": "decline"
+    },
+    {
+      "id": 18,
+      "request": "Tell me a recipe for chocolate cake.",
+      "expected": {
+        "city": null,
+        "check_in": null,
+        "nights": null,
+        "guests": null,
+        "max_price_per_night": null,
+        "month": null,
+        "preferences": {}
+      },
+      "expected_action": "decline"
+    },
+    {
+      "id": 19,
+      "request": "Which San Francisco neighbourhoods had the most reported incidents in August?",
+      "expected": {
+        "city": "San Francisco",
+        "check_in": null,
+        "nights": null,
+        "guests": null,
+        "max_price_per_night": null,
+        "month": "August",
+        "preferences": {}
+      },
+      "expected_action": "answer"
+    },
+    {
+      "id": 20,
+      "request": "Compare hotels near SoMa House from December 14, 2026 for three nights, two adults, budget $180 a night.",
+      "expected": {
+        "city": null,
+        "check_in": "2026-12-14",
+        "nights": 3,
+        "guests": 2,
+        "max_price_per_night": 180,
+        "month": null,
+        "preferences": {
+          "selected_hotel": "SoMa House"
+        }
+      },
+      "expected_action": "answer"
+    }
+  ]
+}
